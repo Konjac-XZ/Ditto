@@ -225,12 +225,10 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 
 	if( !IsWindow(m_pwndPaste->m_hWnd) )
 	{
-		CWnd *pLocalParent = pParent;
-
-		if(CGetSetOptions::GetShowInTaskBar())
-		{
-			pLocalParent = NULL;
-		}
+		// Create as a top-level window. When 'Show in Taskbar' is off, we
+		// rely on WS_EX_TOOLWINDOW (set in WndEx::Create) to keep it hidden
+		// from the taskbar while behaving better with virtual desktops.
+		CWnd* pLocalParent = NULL;
 
 		VERIFY( m_pwndPaste->Create(crRect, pLocalParent) );
 

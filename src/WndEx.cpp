@@ -88,7 +88,16 @@ BOOL CWndEx::Create(const CRect& crStart, CWnd* pParentWnd)
 	if (!AfxRegisterClass(&wc))
 		return FALSE;		
 	
-	return CWndEx::CreateEx(0, _T("QPasteClass"), _T("Quick Paste"), WS_POPUP,
+	// When not showing in the taskbar, create as a Tool Window to:
+	// - keep it out of the taskbar (and usually Alt+Tab)
+	// - improve behavior across virtual desktops (similar to Qt.Tool)
+	DWORD exStyle = 0;
+	if (!CGetSetOptions::GetShowInTaskBar())
+	{
+		exStyle |= WS_EX_TOOLWINDOW;
+	}
+
+	return CWndEx::CreateEx(exStyle, _T("QPasteClass"), _T("Quick Paste"), WS_POPUP,
 		crStart, pParentWnd, 0);
 }
 

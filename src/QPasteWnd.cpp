@@ -945,9 +945,10 @@ BOOL CQPasteWnd::ShowQPasteWindow(BOOL bFillList)
 		MoveControls();
 	}
 
-	// always on top... for persistent showing (CGetSetOptions::m_bShowPersistent)
-	// SHOWWINDOW was also integrated into this function rather than calling it separately
-	if (CGetSetOptions::GetShowPersistent())
+	// Always on top while visible to mimic Qt.WindowStaysOnTopHint behavior when
+	// not showing in the taskbar. This, combined with WS_EX_TOOLWINDOW, improves
+	// cross-virtual-desktop visibility without a taskbar icon.
+	if (CGetSetOptions::GetShowPersistent() || !CGetSetOptions::GetShowInTaskBar())
 	{
 		::SetWindowPos(m_hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_SHOWWINDOW);
 	}
