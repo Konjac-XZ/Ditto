@@ -8,7 +8,7 @@
 
 #ifdef _DEBUG
 #undef THIS_FILE
-static char THIS_FILE[]=__FILE__;
+static char THIS_FILE[] = __FILE__;
 #define new DEBUG_NEW
 #endif
 
@@ -26,18 +26,18 @@ CQuickPaste::CQuickPaste()
 
 CQuickPaste::~CQuickPaste()
 {
-	if(m_pwndPaste)
+	if (m_pwndPaste)
 	{
 		delete m_pwndPaste;
 		m_pwndPaste = NULL;
-	}	
+	}
 }
 
-void CQuickPaste::Create(CWnd *pParent)
+void CQuickPaste::Create(CWnd* pParent)
 {
 	CPoint point;
 	CSize csSize;
-	
+
 	ASSERT(!m_pwndPaste);
 	m_pwndPaste = new CQPasteWnd;
 	ASSERT(m_pwndPaste);
@@ -47,7 +47,7 @@ void CQuickPaste::Create(CWnd *pParent)
 
 	CRect crRect = CRect(point, csSize);
 	// Create the window
-	ASSERT( m_pwndPaste->Create(crRect, pParent) );
+	ASSERT(m_pwndPaste->Create(crRect, pParent));
 	// place it at the previous position and size
 	m_pwndPaste->MoveWindow(CRect(point, csSize));
 
@@ -56,32 +56,32 @@ void CQuickPaste::Create(CWnd *pParent)
 
 BOOL CQuickPaste::CloseQPasteWnd()
 {
-	if(m_pwndPaste)
-	{		
-		if(m_pwndPaste)
+	if (m_pwndPaste)
+	{
+		if (m_pwndPaste)
 		{
 			m_pwndPaste->CloseWindow();
 			m_pwndPaste->DestroyWindow();
 		}
 
 		Log(_T("CloseQPasteWnd called closing qpastewnd"));
-		
+
 		delete m_pwndPaste;
 		m_pwndPaste = NULL;
 
 		theApp.m_bShowingQuickPaste = false;
 	}
-	
+
 	return TRUE;
 }
 
-void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboard, BOOL bReFillList)
-{		
+void CQuickPaste::ShowQPasteWnd(CWnd* pParent, bool bAtPrevPos, bool bFromKeyboard, BOOL bReFillList)
+{
 	Log(StrF(_T("Start of ShowQPasteWnd, AtPrevPos: %d, FromKeyboard: %d, RefillList: %d"), bAtPrevPos, bFromKeyboard, bReFillList));
 
-	if(bFromKeyboard == false && GetKeyState(VK_SHIFT) & 0x8000 && CONTROL_PRESSED)
+	if (bFromKeyboard == false && GetKeyState(VK_SHIFT) & 0x8000 && CONTROL_PRESSED)
 	{
-		if(m_pwndPaste)
+		if (m_pwndPaste)
 		{
 			m_pwndPaste->CloseWindow();
 			m_pwndPaste->DestroyWindow();
@@ -98,31 +98,34 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 		return;
 	}
 
-	if(CGetSetOptions::m_bShowPersistent && m_pwndPaste != NULL)
+	// If persistent window is enabled and already created, still show it
+	// but do not return early so we can reposition based on the configured
+	// "Popup Position" (e.g., At Cursor / At Caret) when the hotkey is pressed again.
+	if (CGetSetOptions::m_bShowPersistent && m_pwndPaste != NULL)
 	{
 		m_pwndPaste->ShowWindow(SW_SHOW);
 		m_pwndPaste->MinMaxWindow(FORCE_MAX);
-		m_pwndPaste->SetForegroundWindow();
-		return;
+		// Do not SetForegroundWindow() and return here; allow code below
+		// to compute the desired position and MoveWindow accordingly.
 	}
-	
+
 	int nPosition = CGetSetOptions::GetQuickPastePosition();
-	
+
 	CPoint point;
 	CRect rcPrev;
 	CSize csSize;
-	
-	if(!m_pwndPaste)
+
+	if (!m_pwndPaste)
 		m_pwndPaste = new CQPasteWnd;
-	
-	if(!m_pwndPaste)
+
+	if (!m_pwndPaste)
 	{
 		ASSERT(FALSE);
 		return;
 	}
 
 	m_pwndPaste->MinMaxWindow(FORCE_MAX);
-	
+
 	//If it is a window get the rect otherwise get the saved point and size
 	if (IsWindow(m_pwndPaste->m_hWnd) &&
 		m_pwndPaste->IsIconic() == FALSE &&
@@ -144,18 +147,18 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 	}
 
 	CPoint ptCaret = theApp.m_activeWnd.FocusCaret();
-	if(ptCaret.x == -1 || ptCaret.y == -1)
+	if (ptCaret.x == -1 || ptCaret.y == -1)
 	{
 		CRect cr;
 		::GetWindowRect(theApp.m_activeWnd.ActiveWnd(), cr);
-		
-		if(theApp.m_activeWnd.DesktopHasFocus() == false &&
-			cr.Width() > 0 && 
+
+		if (theApp.m_activeWnd.DesktopHasFocus() == false &&
+			cr.Width() > 0 &&
 			cr.Height() > 0)
 		{
 			ptCaret = cr.CenterPoint();
-			ptCaret.x -= csSize.cx/2;
-			ptCaret.y -= csSize.cy/2;
+			ptCaret.x -= csSize.cx / 2;
+			ptCaret.y -= csSize.cy / 2;
 		}
 		else
 		{
@@ -166,12 +169,12 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 			CRect crMonitor = MonitorRectFromRect(crPoint);
 
 			ptCaret = crMonitor.CenterPoint();
-			ptCaret.x -= csSize.cx/2;
-			ptCaret.y -= csSize.cy/2;
+			ptCaret.x -= csSize.cx / 2;
+			ptCaret.y -= csSize.cy / 2;
 		}
 	}
-	
-	if(bAtPrevPos)
+
+	if (bAtPrevPos)
 	{
 		CGetSetOptions::GetQuickPastePoint(point);
 		CGetSetOptions::GetQuickPasteSize(csSize);
@@ -196,22 +199,22 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 			point.x -= csSize.cx / 2;
 		}
 	}
-	else if(nPosition == POS_AT_PREVIOUS)
+	else if (nPosition == POS_AT_PREVIOUS)
 		CGetSetOptions::GetQuickPastePoint(point);
 
 	CRect crRect = CRect(point, csSize);
 
 	bool forceMoveWindow = m_forceResizeOnNextShow;
 
-	if(CGetSetOptions::m_bEnsureEntireWindowCanBeSeen)
+	if (CGetSetOptions::m_bEnsureEntireWindowCanBeSeen)
 	{
-		if(EnsureWindowVisible(&crRect))
+		if (EnsureWindowVisible(&crRect))
 		{
 			forceMoveWindow = true;
 		}
 	}
-	
-	if((crRect.left >= (crRect.right - 20)) ||
+
+	if ((crRect.left >= (crRect.right - 20)) ||
 		(crRect.top >= (crRect.bottom - 20)))
 	{
 		CRect orig = crRect;
@@ -219,21 +222,21 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 		forceMoveWindow = true;
 
 		Log(StrF(_T("Invalid initial size %d %d %d %d, Centered Window %d %d %d %d"), orig.left, orig.top, orig.right, orig.bottom, crRect.left, crRect.top, crRect.right, crRect.bottom));
-	}	
-	
+	}
+
 	bool adjustRect = false;
 
-	if( !IsWindow(m_pwndPaste->m_hWnd) )
+	if (!IsWindow(m_pwndPaste->m_hWnd))
 	{
 		// Create as a top-level window. When 'Show in Taskbar' is off, we
 		// rely on WS_EX_TOOLWINDOW (set in WndEx::Create) to keep it hidden
 		// from the taskbar while behaving better with virtual desktops.
 		CWnd* pLocalParent = NULL;
 
-		VERIFY( m_pwndPaste->Create(crRect, pLocalParent) );
+		VERIFY(m_pwndPaste->Create(crRect, pLocalParent));
 
 		adjustRect = true;
-	}	
+	}
 
 	//If minimized
 	if (m_pwndPaste->IsIconic())
@@ -282,11 +285,11 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 
 		// Show the window
 		m_pwndPaste->ShowWindow(SW_SHOW);
-	}	
+	}
 
-	m_pwndPaste->SetKeyModiferState(bFromKeyboard);	
+	m_pwndPaste->SetKeyModiferState(bFromKeyboard);
 
-	if(bReFillList)
+	if (bReFillList)
 	{
 		m_pwndPaste->ShowQPasteWindow(bReFillList);
 	}
@@ -299,7 +302,7 @@ void CQuickPaste::ShowQPasteWnd(CWnd *pParent, bool bAtPrevPos, bool bFromKeyboa
 
 void CQuickPaste::MoveSelection(bool down)
 {
-	if(m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
+	if (m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
 	{
 		if (IsWindow(m_pwndPaste->m_hWnd))
 		{
@@ -310,7 +313,7 @@ void CQuickPaste::MoveSelection(bool down)
 
 void CQuickPaste::OnKeyStateUp()
 {
-	if(m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
+	if (m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
 	{
 		if (IsWindow(m_pwndPaste->m_hWnd))
 		{
@@ -321,7 +324,7 @@ void CQuickPaste::OnKeyStateUp()
 
 void CQuickPaste::SetKeyModiferState(bool bActive)
 {
-	if(m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
+	if (m_pwndPaste && CGetSetOptions::m_moveSelectionOnOpenHotkey)
 	{
 		if (IsWindow(m_pwndPaste->m_hWnd))
 		{
@@ -333,7 +336,7 @@ void CQuickPaste::SetKeyModiferState(bool bActive)
 void CQuickPaste::HideQPasteWnd()
 {
 	// Hide the window
-	if(m_pwndPaste)
+	if (m_pwndPaste)
 	{
 		if (IsWindow(m_pwndPaste->m_hWnd))
 			m_pwndPaste->HideQPasteWindow(true);
@@ -342,7 +345,7 @@ void CQuickPaste::HideQPasteWnd()
 
 BOOL CQuickPaste::IsWindowVisibleEx()
 {
-	if(m_pwndPaste)
+	if (m_pwndPaste)
 		return IsWindowVisible(m_pwndPaste->m_hWnd);
 
 	return FALSE;
@@ -350,7 +353,7 @@ BOOL CQuickPaste::IsWindowVisibleEx()
 
 bool CQuickPaste::IsWindowTopLevel()
 {
-	if(m_pwndPaste)
+	if (m_pwndPaste)
 	{
 		return ::GetForegroundWindow() == m_pwndPaste->GetSafeHwnd();
 	}
@@ -360,7 +363,7 @@ bool CQuickPaste::IsWindowTopLevel()
 
 void CQuickPaste::OnScreenResolutionChange()
 {
-	if(m_pwndPaste != NULL &&
+	if (m_pwndPaste != NULL &&
 		::IsWindow(m_pwndPaste->m_hWnd) &&
 		m_pwndPaste->IsIconic() == FALSE &&
 		IsWindowVisibleEx())
