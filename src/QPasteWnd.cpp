@@ -26,6 +26,8 @@
 #include "SendMail.h"
 #include <algorithm>
 #include <signal.h>
+#include "CreateQRCodeImage.h"
+#include "QRCodeViewer.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -221,6 +223,7 @@ BEGIN_MESSAGE_MAP(CQPasteWnd, CWndEx)
 	ON_COMMAND_RANGE(3000, 4000, OnAddinSelect)
 	ON_MESSAGE(NM_ALL_SELECTED, OnSelectAll)
 	ON_MESSAGE(NM_SHOW_HIDE_SCROLLBARS, OnShowHideScrollBar)
+	ON_MESSAGE(NM_UPDATE_SCROLLBAR, OnUpdateScrollBar)
 	ON_MESSAGE(NM_CANCEL_SEARCH, OnCancelFilter)
 	ON_MESSAGE(NM_POST_OPTIONS_WINDOW, OnPostOptions)
 	ON_COMMAND(ID_MENU_SEARCHDESCRIPTION, OnMenuSearchDescription)
@@ -365,7 +368,11 @@ BEGIN_MESSAGE_MAP(CQPasteWnd, CWndEx)
 
 	ON_COMMAND(ID_SPECIALPASTE_ASCIITEXTONLY, &CQPasteWnd::OnSpecialpasteAsciitextonly)
 	ON_UPDATE_COMMAND_UI(ID_SPECIALPASTE_ASCIITEXTONLY, &CQPasteWnd::OnUpdateSpecialpasteAsciitextonly)
-END_MESSAGE_MAP()
+		ON_COMMAND(ID_IMPORT_EXPORTTOWEBSEARCH, &CQPasteWnd::OnImportExporttowebsearch)
+		ON_UPDATE_COMMAND_UI(ID_IMPORT_EXPORTTOWEBSEARCH, &CQPasteWnd::OnUpdateImportExporttowebsearch)
+		ON_COMMAND(ID_SPECIALPASTE_PASTENEWGUID, &CQPasteWnd::OnSpecialpastePastenewguid)
+		ON_UPDATE_COMMAND_UI(ID_SPECIALPASTE_PASTENEWGUID, &CQPasteWnd::OnUpdateSpecialpastePastenewguid)
+		END_MESSAGE_MAP()
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -412,13 +419,31 @@ int CQPasteWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	//m_search.SetButtonArea(rcCloseArea);
 
 	// Create the header control
-	if (!m_lstHeader.Create(WS_TABSTOP | WS_CHILD | WS_VISIBLE | LVS_NOCOLUMNHEADER | LVS_REPORT | LVS_SHOWSELALWAYS | LVS_OWNERDATA | LVS_OWNERDRAWFIXED, CRect(0, 0, 0, 0), this, ID_LIST_HEADER))
+	if (!m_lstHeader.Create(WS_TABSTOP | WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | LVS_NOCOLUMNHEADER | LVS_REPORT | LVS_SHOWSELALWAYS | LVS_OWNERDATA | LVS_OWNERDRAWFIXED, CRect(0, 0, 0, 0), this, ID_LIST_HEADER))
 	{
 		ASSERT(FALSE);
 		return -1;
 	}
 	m_lstHeader.SetDpiInfo(&m_DittoWindow.m_dpi);
 	m_lstHeader.ShowWindow(SW_SHOW);
+
+	// Create modern scrollbar overlay (vertical)
+	m_modernScrollBar.Create(this, &m_lstHeader, ScrollBarOrientation::Vertical);
+	m_modernScrollBar.SetDPI(&m_DittoWindow.m_dpi);
+	m_modernScrollBar.SetColors(
+		CGetSetOptions::m_Theme.ScrollBarTrack(),
+		CGetSetOptions::m_Theme.ScrollBarThumb(),
+		CGetSetOptions::m_Theme.ScrollBarThumbHover()
+	);
+
+	// Create modern scrollbar overlay (horizontal)
+	m_modernScrollBarHorz.Create(this, &m_lstHeader, ScrollBarOrientation::Horizontal);
+	m_modernScrollBarHorz.SetDPI(&m_DittoWindow.m_dpi);
+	m_modernScrollBarHorz.SetColors(
+		CGetSetOptions::m_Theme.ScrollBarTrack(),
+		CGetSetOptions::m_Theme.ScrollBarThumb(),
+		CGetSetOptions::m_Theme.ScrollBarThumbHover()
+	);
 
 	((CWnd*)&m_GroupTree)->CreateEx(NULL, _T("SysTreeView32"), NULL, TVS_HASLINES | TVS_LINESATROOT | TVS_HASBUTTONS, CRect(0, 0, 100, 100), this, 0);
 	m_GroupTree.ModifyStyle(WS_CAPTION | WS_TABSTOP, 0);
@@ -669,8 +694,11 @@ void CQPasteWnd::MoveControls()
 
 	int extraSize = 0;
 
-	if (m_showScrollBars == false &&
-		CGetSetOptions::m_showScrollBar == false)
+	// Hide native scrollbar if using modern scrollbar OR if scrollbar is set to not always show
+	bool hideNativeScrollbar = CGetSetOptions::m_useModernScrollBar || 
+		(m_showScrollBars == false && CGetSetOptions::m_showScrollBar == false);
+
+	if (hideNativeScrollbar)
 	{
 		extraSize = m_DittoWindow.m_dpi.Scale(::GetSystemMetrics(SM_CXVSCROLL));
 
@@ -678,17 +706,23 @@ void CQPasteWnd::MoveControls()
 		CRect r;
 		m_lstHeader.GetWindowRect(&r);
 
-		rgnRect.CreateRectRgn(0, 0, cx, (cy - listBoxBottomOffset - topOfListBox) + 1);
+		rgnRect.CreateRectRgn(0, 0, cx, (cy - listBoxBottomOffset - topOfListBox) );
 
 		m_lstHeader.SetWindowRgn(rgnRect, TRUE);
 	}
-
+	else
+	{
+		// Clear region to show native scrollbar
+		m_lstHeader.SetWindowRgn(NULL, TRUE);
+	}
 
 	if (m_noSearchResults &&
 		m_strSearch != _T(""))
 	{
 		m_lstHeader.ShowWindow(SW_HIDE);
 		m_noSearchResultsStatic.ShowWindow(SW_SHOW);
+		m_modernScrollBar.ShowWindow(SW_HIDE);
+		m_modernScrollBarHorz.ShowWindow(SW_HIDE);
 
 		auto border = m_DittoWindow.m_dpi.Scale(10);
 		m_noSearchResultsStatic.MoveWindow(border, topOfListBox + border, cx - border, cy - listBoxBottomOffset - topOfListBox + 1 - border);
@@ -699,6 +733,30 @@ void CQPasteWnd::MoveControls()
 		m_noSearchResultsStatic.ShowWindow(SW_HIDE);
 
 		m_lstHeader.MoveWindow(0, topOfListBox, cx + extraSize, cy - listBoxBottomOffset - topOfListBox + extraSize + 1);
+		
+		// Update modern scrollbar position and visibility (only if enabled)
+		if (CGetSetOptions::m_useModernScrollBar)
+		{
+			if (CGetSetOptions::m_showScrollBar)
+			{
+				m_modernScrollBar.UpdateScrollBar();
+				m_modernScrollBar.Show(false);
+				m_modernScrollBarHorz.UpdateScrollBar();
+				m_modernScrollBarHorz.Show(false);
+			}
+			else
+			{
+				m_modernScrollBar.UpdateScrollBar();
+				m_modernScrollBar.Hide(false);
+				m_modernScrollBarHorz.UpdateScrollBar();
+				m_modernScrollBarHorz.Hide(false);
+			}
+		}
+		else
+		{
+			m_modernScrollBar.Hide(false);
+			m_modernScrollBarHorz.Hide(false);
+		}
 	}
 	m_search.MoveWindow(m_DittoWindow.m_dpi.Scale(34), cy - m_DittoWindow.m_dpi.Scale(searchRowStart - 5), cx - m_DittoWindow.m_dpi.Scale(70), m_DittoWindow.m_dpi.Scale(25));
 
@@ -750,7 +808,7 @@ void CQPasteWnd::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 
 		m_bModifersMoveActive = false;
 
-		if (!CGetSetOptions::m_bShowPersistent)
+		if (!CGetSetOptions::m_bShowPersistent && !CGetSetOptions::m_bDoNotHideOnDeactivate)
 		{
 			HideQPasteWindow(false);
 		}
@@ -845,7 +903,7 @@ BOOL CQPasteWnd::HideQPasteWindow(bool releaseFocus, BOOL clearSearchData)
 	//Save the size
 	SaveWindowSize();
 
-	if (CGetSetOptions::GetShowInTaskBar())
+	if (CGetSetOptions::GetShowInTaskBar() && !CGetSetOptions::GetHideTaskbarIconOnClose())
 	{
 		ShowWindow(SW_MINIMIZE);
 	}
@@ -3414,6 +3472,12 @@ bool CQPasteWnd::DoAction(CAccel a)
 	case ActionEnums::ASCII_TEXT_ONLY:
 		ret = DoPasteAsciiOnly();
 		break;
+	case ActionEnums::EXPORT_TO_WEB_SEARCH:
+		ret = DoExportToWebSearch();
+		break;
+	case ActionEnums::GENERATE_GUID:
+		ret = DoActionGenerateGuid();
+		break;
 	}
 
 	return ret;
@@ -4328,22 +4392,45 @@ bool CQPasteWnd::DoExportToQRCode()
 			{
 				CString clipText = clip.GetUnicodeTextFormat();
 
-				CString clipTextUrlEncoded = InternetEncode(clipText);
 				CString qrCodeUrl = CGetSetOptions::GetQRCodeUrl();
-				CString url = StrF(_T("%s%s"), qrCodeUrl, clipTextUrlEncoded);
-
-				Log(StrF(_T("Opening qr code url: %s"), url));
-
-				if (!CGetSetOptions::m_bShowPersistent)
+				if (qrCodeUrl != "")
 				{
-					HideQPasteWindow(false, false);
-				}
-				else if (CGetSetOptions::GetAutoHide())
-				{
-					MinMaxWindow(FORCE_MIN);
-				}
+					CString clipTextUrlEncoded = InternetEncode(clipText);
 
-				CHyperLink::GotoURL(url, SW_SHOW);
+					CString url = StrF(_T("%s%s"), qrCodeUrl, clipTextUrlEncoded);
+
+					Log(StrF(_T("Opening qr code url: %s"), url));
+
+					if (!CGetSetOptions::m_bShowPersistent)
+					{
+						HideQPasteWindow(false, false);
+					}
+					else if (CGetSetOptions::GetAutoHide())
+					{
+						MinMaxWindow(FORCE_MIN);
+					}
+
+					CHyperLink::GotoURL(url, SW_SHOW);
+				}
+				else
+				{
+					CCreateQRCodeImage p;
+					int imageSize = 0;
+					unsigned char* bitmapData = p.CreateImage(clipText, imageSize);
+
+					if (bitmapData != NULL)
+					{
+						QRCodeViewer* viewer = new QRCodeViewer();
+
+						LOGFONT lf;
+						CGetSetOptions::GetFont(lf);
+
+						viewer->CreateEx(this, bitmapData, imageSize, clip.Description(), m_lstHeader.GetRowHeight(), lf);
+						viewer->ShowWindow(SW_SHOW);
+
+						ret = true;
+					}
+				}
 			}
 		}
 	}
@@ -4401,6 +4488,72 @@ bool CQPasteWnd::DoExportToGoogleTranslate()
 	}
 
 	return true;
+}
+
+bool CQPasteWnd::DoExportToWebSearch()
+{
+	bool ret = false;
+
+	ARRAY IDs;
+	m_lstHeader.GetSelectionItemData(IDs);
+
+	if (IDs.GetCount() > 0)
+	{
+		int id = IDs[0];
+		CClip clip;
+		if (clip.LoadMainTable(id))
+		{
+			if (clip.LoadFormats(id, true))
+			{
+				CString clipText = clip.GetUnicodeTextFormat();
+				if (clipText == _T(""))
+				{
+					CStringA aText = clip.GetCFTextTextFormat();
+					if (aText != _T(""))
+					{
+						clipText = CTextConvert::AnsiToUnicode(aText);
+					}
+				}
+
+				if (clipText != _T(""))
+				{
+					CString clipTextUrlEncoded = InternetEncode(clipText);
+
+					CString url;
+
+					url.Format(CGetSetOptions::GetWebSearchUrl(), clipTextUrlEncoded);
+
+					if (!CGetSetOptions::m_bShowPersistent)
+					{
+						HideQPasteWindow(false, false);
+					}
+					else if (CGetSetOptions::GetAutoHide())
+					{
+						MinMaxWindow(FORCE_MIN);
+					}
+
+					CHyperLink::GotoURL(url, SW_SHOW);
+
+					ret = true;
+				}
+			}
+		}
+	}
+
+	return true;
+}
+
+bool CQPasteWnd::DoActionGenerateGuid()
+{
+	if (::GetFocus() == m_lstHeader.GetSafeHwnd())
+	{
+		CSpecialPasteOptions pasteOptions;
+		pasteOptions.m_pasteGuid = true;
+		OpenSelection(pasteOptions);
+		return true;
+	}
+
+	return false;
 }
 
 bool CQPasteWnd::DoSaveCurrentClipboard()
@@ -6356,9 +6509,7 @@ LRESULT CQPasteWnd::OnShowHideScrollBar(WPARAM wParam, LPARAM lParam)
 	if (wParam == 1)
 	{
 		Log(_T("OnShowHideScrollBar Showing ScrollBars"));
-
 		m_showScrollBars = true;
-
 		MoveControls();
 	}
 	else
@@ -6370,6 +6521,25 @@ LRESULT CQPasteWnd::OnShowHideScrollBar(WPARAM wParam, LPARAM lParam)
 	}
 
 	return 1;
+}
+
+LRESULT CQPasteWnd::OnUpdateScrollBar(WPARAM wParam, LPARAM lParam)
+{
+	// Update modern scrollbar position when list scrolls (only if enabled)
+	if (CGetSetOptions::m_useModernScrollBar)
+	{
+		if (wParam == TRUE)
+		{
+			m_modernScrollBar.Show(false);
+			m_modernScrollBarHorz.Show(false);
+		}
+		else
+		{
+			m_modernScrollBar.UpdateScrollBar();
+			m_modernScrollBarHorz.UpdateScrollBar();
+		}
+	}
+	return 0;
 }
 
 //HBRUSH CQPasteWnd::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
@@ -7641,6 +7811,34 @@ bool CQPasteWnd::DoActionGmail()
 	return true;
 }
 
+void CQPasteWnd::RefreshScrollBarColors()
+{
+	m_modernScrollBar.SetColors(
+		CGetSetOptions::m_Theme.ScrollBarTrack(),
+		CGetSetOptions::m_Theme.ScrollBarThumb(),
+		CGetSetOptions::m_Theme.ScrollBarThumbHover()
+	);
+	m_modernScrollBarHorz.SetColors(
+		CGetSetOptions::m_Theme.ScrollBarTrack(),
+		CGetSetOptions::m_Theme.ScrollBarThumb(),
+		CGetSetOptions::m_Theme.ScrollBarThumbHover()
+	);
+}
+
+void CQPasteWnd::RefreshThemeColors()
+{
+	// Refresh caption bar colors
+	SetCaptionColorActive(CGetSetOptions::m_bShowPersistent, theApp.GetConnectCV());
+	SetCaptionOn(CGetSetOptions::GetCaptionPos(), true, CGetSetOptions::m_Theme.GetCaptionSize(), CGetSetOptions::m_Theme.GetCaptionFontSize());
+	
+	// Refresh scrollbar colors
+	RefreshScrollBarColors();
+	
+	// Force repaint of the entire window including non-client area
+	SetWindowPos(NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
+	RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN | RDW_FRAME);
+}
+
 bool CQPasteWnd::DoActionEmailToAttachExport()
 {
 	CWaitCursor wait;
@@ -7771,10 +7969,10 @@ bool CQPasteWnd::DoDeleteAllNonUsedClips()
 	bool bStartValue = m_bHideWnd;
 	m_bHideWnd = false;
 
-	int nRet = MessageBox(theApp.m_Language.GetString("Delete_All_Non_Used_Clips", "Delete all clips that are not groups, in groups, marked as never auto delete, has a shortcut key or marked as sticky.\r\n\r\nThis cannot be undone."), _T("Ditto"), MB_YESNO | MB_TOPMOST);
+	int nRet = MessageBox(theApp.m_Language.GetString("Delete_All_Non_Used_Clips", "Delete all clips that are not groups, in groups, marked as never auto delete, has a shortcut key or marked as sticky.\r\n\r\nThis cannot be undone."), _T("Ditto"), MB_OKCANCEL | MB_TOPMOST);
 
 	m_bHideWnd = bStartValue;
-	if (nRet == IDNO)
+	if (nRet != IDOK)
 	{
 		return false;
 	}
@@ -8118,4 +8316,34 @@ void CQPasteWnd::OnUpdateSpecialpasteAsciitextonly(CCmdUI* pCmdUI)
 	}
 
 	UpdateMenuShortCut(pCmdUI, ActionEnums::ASCII_TEXT_ONLY);
+}
+
+void CQPasteWnd::OnImportExporttowebsearch()
+{
+	DoAction(ActionEnums::EXPORT_TO_WEB_SEARCH);
+}
+
+void CQPasteWnd::OnUpdateImportExporttowebsearch(CCmdUI* pCmdUI)
+{
+	if (!pCmdUI->m_pMenu)
+	{
+		return;
+	}
+
+	UpdateMenuShortCut(pCmdUI, ActionEnums::EXPORT_TO_WEB_SEARCH);
+}
+
+void CQPasteWnd::OnSpecialpastePastenewguid()
+{
+	DoAction(ActionEnums::GENERATE_GUID);
+}
+
+void CQPasteWnd::OnUpdateSpecialpastePastenewguid(CCmdUI* pCmdUI)
+{
+	if (!pCmdUI->m_pMenu)
+	{
+		return;
+	}
+
+	UpdateMenuShortCut(pCmdUI, ActionEnums::GENERATE_GUID);
 }

@@ -425,6 +425,12 @@ CString ActionEnums::EnumDescription(ActionEnumValues value)
 	case PASTE_POSITION_10_PLAIN_TEXT:
 		val = "Paste Position 10 Plain Text Only";
 		break;
+	case EXPORT_TO_WEB_SEARCH:
+		val = "Export To Web Search";
+		break;
+	case GENERATE_GUID:
+		val = "Generate GUID";
+		break;
 	}
 
 	CString translatedValue = theApp.m_Language.GetQuickPasteKeyboardString(value, val);
