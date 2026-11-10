@@ -194,7 +194,7 @@ BOOL CRecieveSocket::RecieveExactSize(char *pData, long lSize)
 				if(m_pProgress != NULL)
 				{
 					originalText = m_pProgress->GetMessage();
-					m_pProgress->SetMessage(StrF(_T("Requesting data from Server")));					
+					m_pProgress->SetMessage(StrF(theApp.m_Language.GetText(_T("Requesting data from Server"))));
 					m_pProgress->PumpMessages();
 					if(m_pProgress->Cancelled())
 					{

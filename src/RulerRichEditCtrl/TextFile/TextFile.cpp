@@ -24,6 +24,7 @@
    ========================================================================*/
 
 #include "stdafx.h"
+#include "../../CP_Main.h"
 #include "TextFile.h"
 #include "../External/StdioFileEx.h"
 
@@ -706,7 +707,12 @@ BOOL CTextFile::GetFilename( BOOL save, CString& filename )
 	CString filter;
 	CString extension = GetExtension();
 	if( extension.GetLength() )
-		filter = extension + _T( "-files (*." + extension + ")|*." ) + extension + _T( "|All Files (*.*)|*.*||" );
+	{
+		CString description;
+		description.Format(theApp.m_Language.GetText(_T("%s files (*.%s)")), extension, extension);
+		filter = description + _T("|*.") + extension + _T("|") +
+			theApp.m_Language.GetText(_T("All Files (*.*)")) + _T("|*.*||");
+	}
 
 	BOOL result = FALSE;
 	CFileDialog dlg( !save, extension, NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter );

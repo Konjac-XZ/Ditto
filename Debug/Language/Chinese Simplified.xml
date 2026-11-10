@@ -1109,5 +1109,56 @@
 		<Item English_Text = "Error Unregistering " ID = "UI213">注销快捷键失败：</Item>
 		<Item English_Text = " and " ID = "UI214"> 与 </Item>
 		<Item English_Text = " cannot be the same." ID = "UI215"> 不能使用相同的快捷键。</Item>
+		<Item English_Text = "Copying File %d of %d" ID = "UI216">正在复制第 %d 个文件，共 %d 个</Item>
+		<Item English_Text = "Copying %s" ID = "UI217">正在复制 %s</Item>
+		<Item English_Text = "Deleting %d - %d of %d..." ID = "UI218">正在删除第 %d 至 %d 项，共 %d 项……</Item>
+		<Item English_Text = "Opening Connection to %s (%s)" ID = "UI219">正在连接到 %s（%s）</Item>
+		<Item English_Text = "Requesting Files from %s (%s)" ID = "UI220">正在向 %s（%s）请求文件</Item>
+		<Item English_Text = "Requesting data from Server" ID = "UI221">正在向服务器请求数据</Item>
+		<Item English_Text = "Color" ID = "UI222">颜色</Item>
+		<Item English_Text = "Automatic" ID = "UI223">自动</Item>
+		<Item English_Text = "More Colours..." ID = "UI224">更多颜色……</Item>
+		<Item English_Text = "%s files (*.%s)" ID = "UI225">%s 文件 (*.%s)</Item>
+		<Item English_Text = "All Files (*.*)" ID = "UI226">所有文件 (*.*)</Item>
+		<Item English_Text = "Black" ID = "UI227">黑色</Item>
+		<Item English_Text = "Brown" ID = "UI228">棕色</Item>
+		<Item English_Text = "Dark Olive Green" ID = "UI229">深橄榄绿</Item>
+		<Item English_Text = "Dark Green" ID = "UI230">深绿色</Item>
+		<Item English_Text = "Dark Teal" ID = "UI231">深蓝绿色</Item>
+		<Item English_Text = "Dark blue" ID = "UI232">深蓝色</Item>
+		<Item English_Text = "Indigo" ID = "UI233">靛蓝色</Item>
+		<Item English_Text = "Dark grey" ID = "UI234">深灰色</Item>
+		<Item English_Text = "Dark red" ID = "UI235">深红色</Item>
+		<Item English_Text = "Orange" ID = "UI236">橙色</Item>
+		<Item English_Text = "Dark yellow" ID = "UI237">深黄色</Item>
+		<Item English_Text = "Green" ID = "UI238">绿色</Item>
+		<Item English_Text = "Teal" ID = "UI239">蓝绿色</Item>
+		<Item English_Text = "Blue" ID = "UI240">蓝色</Item>
+		<Item English_Text = "Blue-grey" ID = "UI241">蓝灰色</Item>
+		<Item English_Text = "Grey - 40" ID = "UI242">灰色40</Item>
+		<Item English_Text = "Red" ID = "UI243">红色</Item>
+		<Item English_Text = "Light orange" ID = "UI244">浅橙色</Item>
+		<Item English_Text = "Lime" ID = "UI245">青柠绿</Item>
+		<Item English_Text = "Sea green" ID = "UI246">海绿色</Item>
+		<Item English_Text = "Aqua" ID = "UI247">水绿色</Item>
+		<Item English_Text = "Light blue" ID = "UI248">浅蓝色</Item>
+		<Item English_Text = "Violet" ID = "UI249">紫色</Item>
+		<Item English_Text = "Grey - 50" ID = "UI250">灰色50</Item>
+		<Item English_Text = "Pink" ID = "UI251">粉红色</Item>
+		<Item English_Text = "Gold" ID = "UI252">金色</Item>
+		<Item English_Text = "Yellow" ID = "UI253">黄色</Item>
+		<Item English_Text = "Bright green" ID = "UI254">亮绿色</Item>
+		<Item English_Text = "Turquoise" ID = "UI255">青绿色</Item>
+		<Item English_Text = "Skyblue" ID = "UI256">天蓝色</Item>
+		<Item English_Text = "Plum" ID = "UI257">梅紫色</Item>
+		<Item English_Text = "Light grey" ID = "UI258">浅灰色</Item>
+		<Item English_Text = "Rose" ID = "UI259">玫瑰色</Item>
+		<Item English_Text = "Tan" ID = "UI260">棕褐色</Item>
+		<Item English_Text = "Light yellow" ID = "UI261">浅黄色</Item>
+		<Item English_Text = "Pale green " ID = "UI262">淡绿色</Item>
+		<Item English_Text = "Pale turquoise" ID = "UI263">淡青绿色</Item>
+		<Item English_Text = "Pale blue" ID = "UI264">淡蓝色</Item>
+		<Item English_Text = "Lavender" ID = "UI265">淡紫色</Item>
+		<Item English_Text = "White" ID = "UI266">白色</Item>
 	</Ditto_UI_Strings>
 </Ditto_Language_File>

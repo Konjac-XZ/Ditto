@@ -316,7 +316,7 @@ HGLOBAL CClient::RequestCopiedFiles(CClipFormat &HDropFormat, CString csIP, CStr
 
 	pProgress->Create(IDD_DIALOG_REMOTE_FILE);
 	pProgress->ShowWindow(SW_SHOW);
-	pProgress->SetMessage(StrF(_T("Opening Connection to %s (%s)"), csComputerName, csIP));
+	pProgress->SetMessage(StrF(theApp.m_Language.GetText(_T("Opening Connection to %s (%s)")), csComputerName, csIP));
 	pProgress->PumpMessages();
 
 	CString requestFrom;
@@ -352,7 +352,7 @@ HGLOBAL CClient::RequestCopiedFiles(CClipFormat &HDropFormat, CString csIP, CStr
 		if(m_SendSocket.SendCSendData(Info, MyEnums::END) == FALSE)
 			break;
 			
-		pProgress->SetMessage(StrF(_T("Requesting Files from %s (%s)"), csComputerName, csIP));
+		pProgress->SetMessage(StrF(theApp.m_Language.GetText(_T("Requesting Files from %s (%s)")), csComputerName, csIP));
 
 		if(m_SendSocket.SendCSendData(Info, MyEnums::REQUEST_FILES) == FALSE)
 			break;

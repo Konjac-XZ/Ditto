@@ -364,7 +364,7 @@ BOOL CClipIDs::DeleteIDs(bool fromClipWindow, CppSQLite3DB& db)
 			{
 				if(bAllowShow)
 				{
-					status.Show(StrF(_T("Deleting %d - %d of %d..."), startIndex+1, index, count));
+					status.Show(StrF(theApp.m_Language.GetText(_T("Deleting %d - %d of %d...")), startIndex+1, index, count));
 				}
 				startIndex = index;
 
@@ -389,7 +389,7 @@ BOOL CClipIDs::DeleteIDs(bool fromClipWindow, CppSQLite3DB& db)
 		{
 			if(bAllowShow)
 			{
-				status.Show(StrF(_T("Deleting %d - %d of %d..."), startIndex+1, index, count));
+				status.Show(StrF(theApp.m_Language.GetText(_T("Deleting %d - %d of %d...")), startIndex+1, index, count));
 			}
 
 			db.execDMLEx(sql + sqlIn + _T(")"));

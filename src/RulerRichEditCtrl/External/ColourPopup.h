@@ -100,6 +100,7 @@ protected:
     CPalette       m_Palette;
     COLORREF       m_crInitialColour, m_crColour;
     CToolTipCtrl   m_ToolTip;
+    CStringArray   m_translatedColourNames;
     CWnd*          m_pParent;
 
     BOOL           m_bChildWindowVisible;

@@ -50,8 +50,10 @@ literal = r'"((?:\\.|[^"\\])*)"'
 get_string = re.compile(r"m_Language\.GetString\(\s*(?:_T\()?" + literal)
 get_text = re.compile(r'm_Language\.Get(?:Text|FileFilter)\(\s*((?:_T\("(?:\\.|[^"\\])*"\)\s*)+)')
 runtime_calls = 0
-for source in (ROOT / "src").glob("*.cpp"):
+for source in (ROOT / "src").rglob("*.cpp"):
     code = source.read_text(encoding="utf-8-sig", errors="replace")
+    if re.search(r"_T\(\s*theApp", code):
+        errors.append(f"Translation call incorrectly wrapped in _T: {source}")
     for match in get_string.finditer(code):
         runtime_calls += 1
         if not strings.get(match[1]):
@@ -88,6 +90,17 @@ for value, name in enumerate(actions):
     if name not in ("FIRST_ACTION", "LAST_ACTION") and str(value) not in action_ids:
         errors.append(f"Missing action: {value}/{name}")
 
+descriptions = (ROOT / "src" / "ActionEnums.cpp").read_text().split("CString ActionEnums::EnumDescription")[1].split("CString translatedValue")[0]
+cases = re.findall(r"\bcase\s+([A-Z][A-Za-z_0-9]+)\s*:", descriptions)
+if len(cases) != len(set(cases)):
+    errors.append("Duplicate action-description case")
+
+color_source = (ROOT / "src" / "RulerRichEditCtrl" / "External" / "ColourPopup.cpp").read_text()
+colors = re.findall(literal, color_source.split("ColourTableEntry CColourPopup::m_crColours[]")[1].split("};")[0])
+for color in colors:
+    if color not in text_map:
+        errors.append(f"Missing color tooltip: {color}")
+
 # A translation must retain printf argument types and order. In particular,
 # CString::Format does not support arbitrary argument reordering.
 format_argument = re.compile(r"%(?:[-+ #0]*\d*(?:\.\d+)?(?:I64|ll|l|h|z)?[diuoxXfFeEgGaAcCsSpn])")
@@ -103,5 +116,5 @@ if errors:
 print(
     f"PASS: {sum(len(section) for section in chinese)} Chinese translations; "
     f"{runtime_calls} runtime lookups; {resource_count} resource labels; "
-    f"{len(actions) - 2} action IDs; UI format arguments preserved."
+    f"{len(actions) - 2} action IDs; {len(colors)} color names; UI format arguments preserved."
 )

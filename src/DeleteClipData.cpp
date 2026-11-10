@@ -983,7 +983,7 @@ void CDeleteClipData::SetDescriptionWindowText(INT_PTR row)
 		BOOL globalShortCut = selectedClip.m_globalShortCut;
 		if (globalShortCut)
 		{
-			clipData += theApp.m_Language.GetText(_T(theApp.m_Language.GetText(_T(" - Global Shortcut Key"))));
+			clipData += theApp.m_Language.GetText(_T(" - Global Shortcut Key"));
 		}
 	}
 

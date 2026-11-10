@@ -1643,7 +1643,7 @@ bool CQListCtrl::ShowFullDescription(bool bFromAuto, bool fromNextPrev)
 					BOOL globalShortCut = q.getIntField(_T("globalShortCut"));
 					if (globalShortCut)
 					{
-						clipData += theApp.m_Language.GetText(_T(theApp.m_Language.GetText(_T(" - Global Shortcut Key"))));
+						clipData += theApp.m_Language.GetText(_T(" - Global Shortcut Key"));
 					}
 				}
 

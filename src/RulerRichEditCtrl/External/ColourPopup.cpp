@@ -32,6 +32,7 @@
 // file. 
 
 #include "stdafx.h"
+#include "../../CP_Main.h"
 #include <math.h>
 #include "ColourPicker.h"
 #include "ColourPopup.h"
@@ -676,6 +677,7 @@ void CColourPopup::SetWindowSize()
 
 void CColourPopup::CreateToolTips()
 {
+    m_translatedColourNames.SetSize(m_nNumColours);
     // Create the tool tip
     if (!m_ToolTip.Create(this)) return;
 
@@ -684,7 +686,8 @@ void CColourPopup::CreateToolTips()
     {
         CRect rect;
         if (!GetCellRect(i, rect)) continue;
-            m_ToolTip.AddTool(this, GetColourName(i), rect, 1);
+            m_translatedColourNames[i] = theApp.m_Language.GetText(GetColourName(i));
+            m_ToolTip.AddTool(this, m_translatedColourNames[i], rect, 1);
     }
 }
 

@@ -1108,5 +1108,56 @@
 		<Item English_Text = "Error Unregistering " ID = "UI213"></Item>
 		<Item English_Text = " and " ID = "UI214"></Item>
 		<Item English_Text = " cannot be the same." ID = "UI215"></Item>
+		<Item English_Text = "Copying File %d of %d" ID = "UI216"></Item>
+		<Item English_Text = "Copying %s" ID = "UI217"></Item>
+		<Item English_Text = "Deleting %d - %d of %d..." ID = "UI218"></Item>
+		<Item English_Text = "Opening Connection to %s (%s)" ID = "UI219"></Item>
+		<Item English_Text = "Requesting Files from %s (%s)" ID = "UI220"></Item>
+		<Item English_Text = "Requesting data from Server" ID = "UI221"></Item>
+		<Item English_Text = "Color" ID = "UI222"></Item>
+		<Item English_Text = "Automatic" ID = "UI223"></Item>
+		<Item English_Text = "More Colours..." ID = "UI224"></Item>
+		<Item English_Text = "%s files (*.%s)" ID = "UI225"></Item>
+		<Item English_Text = "All Files (*.*)" ID = "UI226"></Item>
+		<Item English_Text = "Black" ID = "UI227"></Item>
+		<Item English_Text = "Brown" ID = "UI228"></Item>
+		<Item English_Text = "Dark Olive Green" ID = "UI229"></Item>
+		<Item English_Text = "Dark Green" ID = "UI230"></Item>
+		<Item English_Text = "Dark Teal" ID = "UI231"></Item>
+		<Item English_Text = "Dark blue" ID = "UI232"></Item>
+		<Item English_Text = "Indigo" ID = "UI233"></Item>
+		<Item English_Text = "Dark grey" ID = "UI234"></Item>
+		<Item English_Text = "Dark red" ID = "UI235"></Item>
+		<Item English_Text = "Orange" ID = "UI236"></Item>
+		<Item English_Text = "Dark yellow" ID = "UI237"></Item>
+		<Item English_Text = "Green" ID = "UI238"></Item>
+		<Item English_Text = "Teal" ID = "UI239"></Item>
+		<Item English_Text = "Blue" ID = "UI240"></Item>
+		<Item English_Text = "Blue-grey" ID = "UI241"></Item>
+		<Item English_Text = "Grey - 40" ID = "UI242"></Item>
+		<Item English_Text = "Red" ID = "UI243"></Item>
+		<Item English_Text = "Light orange" ID = "UI244"></Item>
+		<Item English_Text = "Lime" ID = "UI245"></Item>
+		<Item English_Text = "Sea green" ID = "UI246"></Item>
+		<Item English_Text = "Aqua" ID = "UI247"></Item>
+		<Item English_Text = "Light blue" ID = "UI248"></Item>
+		<Item English_Text = "Violet" ID = "UI249"></Item>
+		<Item English_Text = "Grey - 50" ID = "UI250"></Item>
+		<Item English_Text = "Pink" ID = "UI251"></Item>
+		<Item English_Text = "Gold" ID = "UI252"></Item>
+		<Item English_Text = "Yellow" ID = "UI253"></Item>
+		<Item English_Text = "Bright green" ID = "UI254"></Item>
+		<Item English_Text = "Turquoise" ID = "UI255"></Item>
+		<Item English_Text = "Skyblue" ID = "UI256"></Item>
+		<Item English_Text = "Plum" ID = "UI257"></Item>
+		<Item English_Text = "Light grey" ID = "UI258"></Item>
+		<Item English_Text = "Rose" ID = "UI259"></Item>
+		<Item English_Text = "Tan" ID = "UI260"></Item>
+		<Item English_Text = "Light yellow" ID = "UI261"></Item>
+		<Item English_Text = "Pale green " ID = "UI262"></Item>
+		<Item English_Text = "Pale turquoise" ID = "UI263"></Item>
+		<Item English_Text = "Pale blue" ID = "UI264"></Item>
+		<Item English_Text = "Lavender" ID = "UI265"></Item>
+		<Item English_Text = "White" ID = "UI266"></Item>
 	</Ditto_UI_Strings>
 </Ditto_Language_File>

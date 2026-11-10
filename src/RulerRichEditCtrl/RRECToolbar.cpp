@@ -23,6 +23,7 @@
    ========================================================================*/
 
 #include "stdafx.h"
+#include "../CP_Main.h"
 #include "RRECToolbar.h"
 #include "..\..\resource.h"
 
@@ -189,9 +190,9 @@ BOOL CRRECToolbar::Create( CWnd* parent, CRect& rc, int resourceId)
 				m_size.SetFont(&m_font);
 				m_size.FillCombo();
 
-				CString color = _T("Color");
-				CString defaultText = _T("Automatic");
-				CString customText = _T("More Colours...");
+				CString color = theApp.m_Language.GetText(_T("Color"));
+				CString defaultText = theApp.m_Language.GetText(_T("Automatic"));
+				CString customText = theApp.m_Language.GetText(_T("More Colours..."));
 
 				tbi.cx = m_dpi.Scale(64);
 				SetButtonInfo(6, &tbi);

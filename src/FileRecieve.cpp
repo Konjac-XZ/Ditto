@@ -60,8 +60,8 @@ long CFileRecieve::RecieveFiles(SOCKET sock, CString csIP, CFileTransferProgress
 			if(m_pProgress != NULL)
 			{
 				m_pProgress->StepAllFiles();
-				m_pProgress->SetMessage(StrF(_T("Copying File %d of %d"), nFilesRecieved, nNumFiles));
-				m_pProgress->SetFileMessage(StrF(_T("Copying %s"), csFileName));
+				m_pProgress->SetMessage(StrF(theApp.m_Language.GetText(_T("Copying File %d of %d")), nFilesRecieved, nNumFiles));
+				m_pProgress->SetFileMessage(StrF(theApp.m_Language.GetText(_T("Copying %s")), csFileName));
 				m_pProgress->PumpMessages();
 				if(m_pProgress->Cancelled())
 				{
