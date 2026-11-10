@@ -411,7 +411,8 @@ BOOL CClipIDs::CreateExportSqliteDB(CppSQLite3DB &db)
 		db.execDML(_T("CREATE TABLE Main(")
 			_T("lID INTEGER PRIMARY KEY AUTOINCREMENT, ")
 			_T("lVersion INTEGER, ")
-			_T("mText TEXT);"));
+			_T("mText TEXT, ")
+			_T("customDescription INTEGER DEFAULT -1);"));
 
 		db.execDML(_T("CREATE TABLE Data(")
 			_T("lID INTEGER PRIMARY KEY AUTOINCREMENT, ")

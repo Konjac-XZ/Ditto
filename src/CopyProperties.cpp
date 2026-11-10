@@ -428,7 +428,13 @@ void CCopyProperties::LoadDataIntoCClip(CClip &Clip)
 		theApp.m_db.execDMLEx(_T("UPDATE Main SET MoveToGroupShortCut = 0 where MoveToGroupShortCut = %d AND lID <> %d;"), Clip.m_shortCut, m_lCopyID);
 	}
 
-	m_description.GetWindowText(Clip.m_Desc);
+	CString description;
+	m_description.GetWindowText(description);
+	if (m_description.GetModify() || description != Clip.m_Desc)
+	{
+		Clip.m_customDescription = 1;
+	}
+	Clip.m_Desc = description;
 
 	m_QuickPasteText.GetWindowText(Clip.m_csQuickPaste);	
 

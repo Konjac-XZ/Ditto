@@ -133,6 +133,7 @@ public:
 	CClipFormats m_Formats;
 	CTime m_Time;
 	CString m_Desc;
+	int m_customDescription;
 	ULONG m_lTotalCopySize;
 	int m_parentId;
 	int m_dontAutoDelete;

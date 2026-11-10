@@ -222,6 +222,7 @@ int CClip::m_lastAddedID = -1;
 
 CClip::CClip() : 
 	m_id(-1), 
+	m_customDescription(0),
 	m_CRC(0),
 	m_parentId(-1),
 	m_dontAutoDelete(FALSE),
@@ -250,6 +251,7 @@ void CClip::Clear()
 	m_id = -1;
 	m_Time = 0;
 	m_Desc = "";
+	m_customDescription = 0;
 	m_CRC = 0;
 	m_parentId = -1;
 	m_dontAutoDelete = FALSE;
@@ -269,6 +271,7 @@ const CClip& CClip::operator=(const CClip &clip)
 	const CClipFormat* pCF;
 
 	m_id = clip.m_id;
+	m_customDescription = clip.m_customDescription;
 	m_Time = clip.m_Time;
 	m_lastPasteDate = clip.m_lastPasteDate;
 	m_CRC = clip.m_CRC;
@@ -958,8 +961,8 @@ bool CClip::AddToMainTable()
 		m_csQuickPaste.Replace(_T("'"), _T("''"));
 
 		CString cs;
-		cs.Format(_T("INSERT into Main (lDate, mText, lShortCut, lDontAutoDelete, CRC, bIsGroup, lParentID, QuickPasteText, clipOrder, clipGroupOrder, globalShortCut, lastPasteDate, stickyClipOrder, stickyClipGroupOrder, MoveToGroupShortCut, GlobalMoveToGroupShortCut) ")
-						_T("values(%lld, '%s', %d, %d, %d, %d, %d, '%s', %f, %f, %d, %lld, %f, %f, %d, %d);"),
+		cs.Format(_T("INSERT into Main (lDate, mText, lShortCut, lDontAutoDelete, CRC, bIsGroup, lParentID, QuickPasteText, clipOrder, clipGroupOrder, globalShortCut, lastPasteDate, stickyClipOrder, stickyClipGroupOrder, MoveToGroupShortCut, GlobalMoveToGroupShortCut, customDescription) ")
+						_T("values(%lld, '%s', %d, %d, %d, %d, %d, '%s', %f, %f, %d, %lld, %f, %f, %d, %d, %d);"),
 							m_Time.GetTime(),
 							m_Desc,
 							m_shortCut,
@@ -975,7 +978,8 @@ bool CClip::AddToMainTable()
 							m_stickyClipOrder,
 							m_stickyClipGroupOrder,
 							m_moveToGroupShortCut,
-							m_globalMoveToGroupShortCut);
+							m_globalMoveToGroupShortCut,
+							m_customDescription);
 
 		theApp.m_db.execDML(cs);
 
@@ -1001,6 +1005,7 @@ bool CClip::ModifyMainTable()
 
 		theApp.m_db.execDMLEx(_T("UPDATE Main SET lShortCut = %d, ")
 			_T("mText = '%s', ")
+			_T("customDescription = MAX(customDescription, %d), ")
 			_T("lParentID = %d, ")
 			_T("lDontAutoDelete = %d, ")
 			_T("QuickPasteText = '%s', ")
@@ -1014,6 +1019,7 @@ bool CClip::ModifyMainTable()
 			_T("WHERE lID = %d;"), 
 			m_shortCut, 
 			m_Desc, 
+			m_customDescription,
 			m_parentId, 
 			m_dontAutoDelete, 
 			m_csQuickPaste,
@@ -1038,12 +1044,36 @@ bool CClip::ModifyDescription()
 	bool bRet = false;
 	try
 	{
-		m_Desc.Replace(_T("'"), _T("''"));
+		CppSQLite3Query q = theApp.m_db.execQueryEx(_T("SELECT mText, customDescription FROM Main WHERE lID = %d"), m_id);
+		if (q.eof())
+			return false;
 
-		theApp.m_db.execDMLEx(_T("UPDATE Main SET mText = '%s' ")
-			_T("WHERE lID = %d;"),
-			m_Desc,
-			m_id);
+		CString savedDescription = q.getStringField(_T("mText"));
+		int customDescription = q.getIntField(_T("customDescription"), -1);
+		if (customDescription < 0)
+		{
+			// Older databases did not record manual names. Compare against the
+			// original formats before replacing them; protect ambiguous names.
+			CClip original;
+			original.LoadFormats(m_id);
+			CClipFormat* text = original.m_Formats.FindFormat(CF_UNICODETEXT);
+			if (text == nullptr)
+				text = original.m_Formats.FindFormat(CF_TEXT);
+			bool generated = text != nullptr
+				? original.SetDescFromText(text->m_hgData, text->m_cfType == CF_UNICODETEXT)
+				: original.SetDescFromType();
+			customDescription = !generated || original.m_Desc != savedDescription;
+			CString escapedDescription = savedDescription;
+			escapedDescription.Replace(_T("'"), _T("''"));
+			theApp.m_db.execDMLEx(_T("UPDATE Main SET customDescription = %d WHERE lID = %d AND customDescription = -1 AND mText = '%s'"),
+				customDescription, m_id, escapedDescription);
+		}
+
+		CString description = m_Desc;
+		description.Replace(_T("'"), _T("''"));
+		// Check the persisted flag as well, including a rename made after the
+		// editor was opened. Content edits must never clear a manual name.
+		theApp.m_db.execDMLEx(_T("UPDATE Main SET mText = '%s' WHERE lID = %d AND customDescription = 0"), description, m_id);
 
 		bRet = true;
 	}
@@ -1568,6 +1598,7 @@ BOOL CClip::LoadMainTable(int id)
 		{
 			m_Time = q.getInt64Field(_T("lDate"));
 			m_Desc = q.getStringField(_T("mText"));
+			m_customDescription = q.getIntField(_T("customDescription"), -1);
 			m_CRC = q.getIntField(_T("CRC"));
 			m_parentId = q.getIntField(_T("lParentID"));
 			m_dontAutoDelete = q.getIntField(_T("lDontAutoDelete"));
@@ -1903,20 +1934,22 @@ BOOL CClip::SaveFormats(CString *unicode, CStringA *asci, CStringA *rtf, BOOL up
 
 		theApp.m_db.execDML(_T("begin transaction;"));
 
+		if (m_id >= 0 && updateDescription)
+		{
+			if (!ModifyDescription())
+			{
+				theApp.m_db.execDML(_T("rollback transaction;"));
+				return FALSE;
+			}
+		}
+
 		auto count = deletedData.GetSize();
 		for (int i = 0; i < count; i++)
 		{
 			int count = theApp.m_db.execDMLEx(_T("DELETE FROM Data WHERE lID = %d;"), deletedData[i]);
 		}
 
-		if (m_id >= 0)
-		{
-			if (updateDescription)
-			{
-				ModifyDescription();
-			}
-		}
-		else
+		if (m_id < 0)
 		{
 			MakeLatestOrder();
 			MakeLatestGroupOrder();
@@ -2096,6 +2129,9 @@ bool CClip::SaveFromEditWnd(BOOL bUpdateDesc)
 
 	try
 	{
+		if (bUpdateDesc && !ModifyDescription())
+			return false;
+
 		theApp.m_db.execDMLEx(_T("DELETE FROM Data WHERE lParentID = %d;"), m_id);
 
 		DWORD CRC = GenerateCRC();
@@ -2103,12 +2139,6 @@ bool CClip::SaveFromEditWnd(BOOL bUpdateDesc)
 		AddToDataTable();
 
 		theApp.m_db.execDMLEx(_T("UPDATE Main SET CRC = %d WHERE lID = %d"), CRC, m_id);
-
-		if (bUpdateDesc)
-		{
-			m_Desc.Replace(_T("'"), _T("''"));
-			theApp.m_db.execDMLEx(_T("UPDATE Main SET mText = '%s' WHERE lID = %d"), m_Desc, m_id);
-		}
 
 		bRet = true;
 	}

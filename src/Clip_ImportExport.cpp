@@ -33,7 +33,7 @@ bool CClip_ImportExport::ExportToSqliteDB(CppSQLite3DB& db)
 	{
 		//Add to Main Table
 		m_Desc.Replace(_T("'"), _T("''"));
-		db.execDMLEx(_T("insert into Main values(NULL, %d, '%s');"), CURRENT_EXPORT_VERSION, m_Desc);
+		db.execDMLEx(_T("insert into Main (lVersion, mText, customDescription) values(%d, '%s', %d);"), CURRENT_EXPORT_VERSION, m_Desc, m_customDescription);
 		long lId = (long)db.lastRowId();
 
 		//Add to Data table
@@ -224,6 +224,16 @@ bool CClip_ImportExport::ImportFromSqliteV1(CppSQLite3DB& db, CppSQLite3Query& q
 	{
 		//Load the Main Table
 		m_Desc = qMain.getStringField(_T("mText"));
+		m_customDescription = -1;
+		// Keep importing older version-1 exports without this optional column.
+		for (int i = 0; i < qMain.numFields(); i++)
+		{
+			if (CString(qMain.fieldName(i)) == _T("customDescription"))
+			{
+				m_customDescription = qMain.getIntField(i, -1);
+				break;
+			}
+		}
 		long lID = qMain.getIntField(_T("lID"));
 
 		//Load the data Table
