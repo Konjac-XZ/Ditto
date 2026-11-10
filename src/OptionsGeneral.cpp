@@ -152,19 +152,21 @@ BOOL COptionsGeneral::OnInitDialog()
 	int prevPos = m_popupPositionCombo.AddString(theApp.m_Language.GetString("AtPreviousPosition", "At Previous Position"));
 	m_popupPositionCombo.SetItemData(prevPos, POS_AT_PREVIOUS);
 
-	switch (CGetSetOptions::GetQuickPastePosition())
+	long position = CGetSetOptions::GetQuickPastePosition();
+	if (position != POS_AT_CARET && position != POS_AT_CURSOR && position != POS_AT_PREVIOUS)
 	{
-	case POS_AT_CARET:
-		m_popupPositionCombo.SetCurSel(caretPos);
-		break;
-	case POS_AT_CURSOR:
-		m_popupPositionCombo.SetCurSel(cursorPos);
-		break;
-	case POS_AT_PREVIOUS:
-		m_popupPositionCombo.SetCurSel(prevPos);
-		break;
-	default:
-		m_popupPositionCombo.SetCurSel(cursorPos);
+		position = POS_AT_CURSOR;
+	}
+
+	// CBS_SORT can shift earlier indexes when translated strings are added.
+	// Restore the selection by its value after all items have been inserted.
+	for (int i = 0; i < m_popupPositionCombo.GetCount(); i++)
+	{
+		if (m_popupPositionCombo.GetItemData(i) == static_cast<DWORD_PTR>(position))
+		{
+			m_popupPositionCombo.SetCurSel(i);
+			break;
+		}
 	}
 
 	UpdateData(FALSE);
