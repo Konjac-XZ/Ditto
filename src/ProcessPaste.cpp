@@ -197,7 +197,9 @@ UINT CProcessPaste::MarkAsPastedThread(LPVOID pParam)
 					refreshFlags |= UPDATE_AFTER_PASTE_SELECT_CLIP;
 				}
 
-				for (int i = 0; i < clipCount; i++)
+				// Move the bottom selected clip first so moving each clip to the top
+				// preserves the selection's relative order in the list.
+				for (int i = clipCount - 1; i >= 0; i--)
 				{
 					int id = pData->ids.ElementAt(i);
 					try
