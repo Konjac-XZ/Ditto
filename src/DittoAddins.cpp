@@ -120,8 +120,28 @@ bool CDittoAddins::AddPrePasteAddinsToMenu(CMenu *pMenu)
 	if(bRet)
 	{
 		theApp.m_Language.UpdateMenu(CMenu::FromHandle(AllAddinsMenu));
-		pMenu->InsertMenu(17, MF_BYPOSITION | MF_SEPARATOR);
-		pMenu->InsertMenu(18, MF_BYPOSITION|MF_ENABLED|MF_STRING|MF_POPUP, (UINT_PTR)AllAddinsMenu, theApp.m_Language.GetString("Add_Ins", "Add-Ins"));
+		// Locate Import/Export by a command, independent of menu order and language.
+		int insertPos = pMenu->GetMenuItemCount();
+		for (int i = 0; i < pMenu->GetMenuItemCount(); i++)
+		{
+			CMenu* subMenu = pMenu->GetSubMenu(i);
+			if (subMenu != NULL && subMenu->GetMenuState(ID_EXPORT_EXPORTTOTEXTFILE, MF_BYCOMMAND) != (UINT)-1)
+			{
+				insertPos = i;
+				break;
+			}
+		}
+
+		// Reuse the separator already preceding Import/Export.
+		if (insertPos > 0 && !(pMenu->GetMenuState(insertPos - 1, MF_BYPOSITION) & MF_SEPARATOR))
+		{
+			pMenu->InsertMenu(insertPos++, MF_BYPOSITION | MF_SEPARATOR);
+		}
+		pMenu->InsertMenu(insertPos, MF_BYPOSITION | MF_ENABLED | MF_STRING | MF_POPUP, (UINT_PTR)AllAddinsMenu, theApp.m_Language.GetString("Add_Ins", "Add-Ins"));
+		if (insertPos + 1 < pMenu->GetMenuItemCount())
+		{
+			pMenu->InsertMenu(insertPos + 1, MF_BYPOSITION | MF_SEPARATOR);
+		}
 	}
 
 	return bRet;
