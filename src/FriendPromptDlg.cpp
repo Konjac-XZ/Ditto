@@ -55,6 +55,7 @@ void CFriendPromptDlg::OnBnClickedOk()
 BOOL CFriendPromptDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	::SendMessage(this->m_hWnd, WM_SETICON, 0, NULL);
 

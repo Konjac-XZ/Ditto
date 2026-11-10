@@ -38,6 +38,9 @@ END_MESSAGE_MAP()
 BOOL CSelectPasteFormat::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	// Ask the host to apply its active language without changing the add-in ABI.
+	if (CWnd* owner = GetParent())
+		owner->SendMessage(::RegisterWindowMessage(_T("Ditto.TranslateAddinDialog.v1")), reinterpret_cast<WPARAM>(m_hWnd));
 
 	if(m_pClipFormats != NULL)
 	{

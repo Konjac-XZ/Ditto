@@ -95,6 +95,7 @@ END_MESSAGE_MAP()
 BOOL CDeleteClipData::OnInitDialog()
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	theApp.m_Language.UpdateDeleteClipData(this);
 
@@ -589,7 +590,7 @@ void CDeleteClipData::ApplyDelete()
 	if (m_applyingDelete)
 		return;
 
-	if (MessageBox(_T("Delete selected items?  This cannot be undone!"), _T(""), MB_OKCANCEL | MB_ICONWARNING) == IDOK)
+	if (MessageBox(theApp.m_Language.GetText(_T("Delete selected items?  This cannot be undone!")), _T(""), MB_OKCANCEL | MB_ICONWARNING) == IDOK)
 	{
 		m_clipList.EnableWindow(FALSE);
 		m_applyingDelete = true;
@@ -982,7 +983,7 @@ void CDeleteClipData::SetDescriptionWindowText(INT_PTR row)
 		BOOL globalShortCut = selectedClip.m_globalShortCut;
 		if (globalShortCut)
 		{
-			clipData += _T(" - Global Shortcut Key");
+			clipData += theApp.m_Language.GetText(_T(theApp.m_Language.GetText(_T(" - Global Shortcut Key"))));
 		}
 	}
 
@@ -992,7 +993,7 @@ void CDeleteClipData::SetDescriptionWindowText(INT_PTR row)
 		if (sticky != INVALID_STICKY)
 		{
 			clipData += _T(" | ");
-			clipData += _T(" - Sticky In Group");
+			clipData += theApp.m_Language.GetText(_T(" - Sticky In Group"));
 		}
 	}
 	else
@@ -1001,7 +1002,7 @@ void CDeleteClipData::SetDescriptionWindowText(INT_PTR row)
 		if (sticky != INVALID_STICKY)
 		{
 			clipData += _T(" | ");
-			clipData += _T(" - Sticky");
+			clipData += theApp.m_Language.GetText(_T(" - Sticky"));
 		}
 	}
 
@@ -1073,6 +1074,7 @@ void CDeleteClipData::OnContextMenu(CWnd* pWnd, CPoint point)
 {
 	CMenu menu;
 	menu.LoadMenu(IDR_MENU_DELETE_CLIP_DATA); // Load your context menu from resource
+	theApp.m_Language.UpdateMenu(&menu);
 
 	CMenu* pContextMenu = menu.GetSubMenu(0); // Get the first submenu
 
@@ -1127,22 +1129,22 @@ void CDeleteClipData::SaveClipDataItemToFile(CDeleteData item)
 	if (item.m_clipboardFormat == _T("PNG"))
 	{
 		extension = _T("png");
-		filter = _T("PNG Files (*.png)\0*.png\0\0");
+		filter = theApp.m_Language.GetFileFilter(_T("PNG Files (*.png)"), _T("*.png"));
 	}
 	else if (item.m_clipboardFormat == _T("CF_DIB"))
 	{
 		extension = _T(".bmp");
-		filter = _T("Bitmap Files (*.bmp)\0*.bmp\0\0");
+		filter = theApp.m_Language.GetFileFilter(_T("Bitmap Files (*.bmp)"), _T("*.bmp"));
 	}		
 	else if (item.m_clipboardFormat == _T("CF_UNICODETEXT") || item.m_clipboardFormat == _T("CF_TEXT"))
 	{
 		extension = _T(".txt");
-		filter = _T("Text Files (*.txt)\0*.txt\0\0");
+		filter = theApp.m_Language.GetFileFilter(_T("Text Files (*.txt)"), _T("*.txt"));
 	}
 	else if (item.m_clipboardFormat == _T("Rich Text Format"))
 	{
 		extension = _T(".rtf");
-		filter = _T("Rich Text Files (*.rtf)\0*.rtf\0\0");
+		filter = theApp.m_Language.GetFileFilter(_T("Rich Text Files (*.rtf)"), _T("*.rtf"));
 	}
 	else
 	{

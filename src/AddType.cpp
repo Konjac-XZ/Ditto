@@ -50,7 +50,8 @@ END_MESSAGE_MAP()
 // CAddType message handlers
 BOOL CAddType::OnInitDialog() 
 {
-	CDialog::OnInitDialog();		
+	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 	
 	::CheckDlgButton(m_hWnd, IDC_RADIO_CURRENT_TYPES, BST_CHECKED);
 	OnBnClickedRadioCurrentTypes();

@@ -609,6 +609,14 @@
 		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription56"></Item>
 		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription42"></Item>
 		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription57"></Item>
+		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartupMsg"></Item>
+		<Item English_Text = "Always on Top Enabled" ID = "TurnOfAlwaysOntop"></Item>
+		<Item English_Text = "[Starred clips]" ID = "starred_clips"></Item>
+		<Item English_Text = "Show Starred Clips" ID = "ShowStarredClips"></Item>
+		<Item English_Text = "There are no starred clips" ID = "NoStarredClips"></Item>
+		<Item English_Text = "Delete Group?" ID = "Delete_Clip_Groups"></Item>
+		<Item English_Text = "Delete all clips that are not groups, in groups, marked as never auto delete, has a shortcut key or marked as sticky.\r\n\r\nThis cannot be undone." ID = "Delete_All_Non_Used_Clips"></Item>
+		<Item English_Text = "Description Options" ID = "DescriptionOptionsTooltip"></Item>
 	</Ditto_String_Table>
 	<Ditto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1"></Item>
@@ -865,6 +873,240 @@
 		<Item English_Text = "Paste Multiple Images Horizontally" ID = "123"></Item>
 		<Item English_Text = "Paste Multiple Images Vertically" ID = "124"></Item>
 
+		<Item English_Text = "Paste Script" ID = "94"></Item>
+		<Item English_Text = "ASCII Text Only" ID = "125"></Item>
+		<Item English_Text = "Paste Position 1 Plain Text Only" ID = "126"></Item>
+		<Item English_Text = "Paste Position 2 Plain Text Only" ID = "127"></Item>
+		<Item English_Text = "Paste Position 3 Plain Text Only" ID = "128"></Item>
+		<Item English_Text = "Paste Position 4 Plain Text Only" ID = "129"></Item>
+		<Item English_Text = "Paste Position 5 Plain Text Only" ID = "130"></Item>
+		<Item English_Text = "Paste Position 6 Plain Text Only" ID = "131"></Item>
+		<Item English_Text = "Paste Position 7 Plain Text Only" ID = "132"></Item>
+		<Item English_Text = "Paste Position 8 Plain Text Only" ID = "133"></Item>
+		<Item English_Text = "Paste Position 9 Plain Text Only" ID = "134"></Item>
+		<Item English_Text = "Paste Position 10 Plain Text Only" ID = "135"></Item>
+		<Item English_Text = "Export To Web Search" ID = "136"></Item>
+		<Item English_Text = "Generate GUID" ID = "137"></Item>
+		<Item English_Text = "Paste POSIX Paths" ID = "138"></Item>
+		<Item English_Text = "Paste as Image" ID = "139"></Item>
+		<Item English_Text = "Show Starred Clips" ID = "140"></Item>
 	</Ditto_Options_Quick_Paste_Keyboard>
 	
+
+	<Ditto_UI_Strings>
+		<Item English_Text = "&amp;File" ID = "UI1"></Item>
+		<Item English_Text = "&amp;New\tCtrl+N" ID = "UI2"></Item>
+		<Item English_Text = "&amp;Open...\tCtrl+O" ID = "UI3"></Item>
+		<Item English_Text = "&amp;Save\tCtrl+S" ID = "UI4"></Item>
+		<Item English_Text = "Save &amp;As..." ID = "UI5"></Item>
+		<Item English_Text = "&amp;Print...\tCtrl+P" ID = "UI6"></Item>
+		<Item English_Text = "Print Pre&amp;view" ID = "UI7"></Item>
+		<Item English_Text = "P&amp;rint Setup..." ID = "UI8"></Item>
+		<Item English_Text = "Recent File" ID = "UI9"></Item>
+		<Item English_Text = "E&amp;xit" ID = "UI10"></Item>
+		<Item English_Text = "&amp;Edit" ID = "UI11"></Item>
+		<Item English_Text = "&amp;Undo\tCtrl+Z" ID = "UI12"></Item>
+		<Item English_Text = "Cu&amp;t\tCtrl+X" ID = "UI13"></Item>
+		<Item English_Text = "&amp;Copy\tCtrl+C" ID = "UI14"></Item>
+		<Item English_Text = "&amp;Paste\tCtrl+V" ID = "UI15"></Item>
+		<Item English_Text = "&amp;View" ID = "UI16"></Item>
+		<Item English_Text = "&amp;Toolbar" ID = "UI17"></Item>
+		<Item English_Text = "&amp;Status Bar" ID = "UI18"></Item>
+		<Item English_Text = "&amp;Help" ID = "UI19"></Item>
+		<Item English_Text = "&amp;About CP_Main..." ID = "UI20"></Item>
+		<Item English_Text = "Connect To Clipboard" ID = "UI21"></Item>
+		<Item English_Text = "Plain Text Only" ID = "UI22"></Item>
+		<Item English_Text = "Posixify/Paths" ID = "UI23"></Item>
+		<Item English_Text = "Paste new Guid" ID = "UI24"></Item>
+		<Item English_Text = "Paste as Image" ID = "UI25"></Item>
+		<Item English_Text = "Go to Entry" ID = "UI26"></Item>
+		<Item English_Text = "Export Clip(s) to Text File(s)" ID = "UI27"></Item>
+		<Item English_Text = "Export Clip(s) to Image File(s)" ID = "UI28"></Item>
+		<Item English_Text = "Export Clip(s) to Image File" ID = "UI29"></Item>
+		<Item English_Text = "Export to Web Search" ID = "UI30"></Item>
+		<Item English_Text = "EMail, Clip Export As Attachment " ID = "UI31"></Item>
+		<Item English_Text = "Always on Top" ID = "UI32"></Item>
+		<Item English_Text = "View Full Description\tF3" ID = "UI33"></Item>
+		<Item English_Text = "Save To File" ID = "UI34"></Item>
+		<Item English_Text = "Properties\tAlt + Enter" ID = "UI35"></Item>
+		<Item English_Text = "About CP_Main" ID = "UI36"></Item>
+		<Item English_Text = "CP_Main Version 1.0" ID = "UI37"></Item>
+		<Item English_Text = "Copyright (C) 2002" ID = "UI38"></Item>
+		<Item English_Text = "Database" ID = "UI39"></Item>
+		<Item English_Text = "Compact Database" ID = "UI40"></Item>
+		<Item English_Text = "Repair Database" ID = "UI41"></Item>
+		<Item English_Text = "Database Path:" ID = "UI42"></Item>
+		<Item English_Text = "Database \r\nPath:" ID = "UI43"></Item>
+		<Item English_Text = "&amp;Add" ID = "UI44"></Item>
+		<Item English_Text = "&amp;Delete" ID = "UI45"></Item>
+		<Item English_Text = "Text Lines per Clip" ID = "UI46"></Item>
+		<Item English_Text = "Enable Quick Paste Transparency" ID = "UI47"></Item>
+		<Item English_Text = "Show thumbnails (for CF_DIB types) (Could Increase Memory Usage and Display Speed)" ID = "UI48"></Item>
+		<Item English_Text = "Draw RTF Text in List (for RTF types) (Could Increase Memory Usage an Display Speed)" ID = "UI49"></Item>
+		<Item English_Text = "Ensure Entire Window is Visible" ID = "UI50"></Item>
+		<Item English_Text = "Font" ID = "UI51"></Item>
+		<Item English_Text = "Popup Positioning" ID = "UI52"></Item>
+		<Item English_Text = "Always Show Scroll Bar" ID = "UI53"></Item>
+		<Item English_Text = "Diff Application Path" ID = "UI54"></Item>
+		<Item English_Text = 'Check the "Win" Button to include the windows keyboard key in your hot key.' ID = "UI55"></Item>
+		<Item English_Text = "Text Only Paste" ID = "UI56"></Item>
+		<Item English_Text = "Accepted Copy Applications (separate by ;)" ID = "UI57"></Item>
+		<Item English_Text = "Preview" ID = "UI58"></Item>
+		<Item English_Text = "Privacy Policy: https://ditto-cp.sourceforge.io/PrivacyPolicy.php" ID = "UI59"></Item>
+		<Item English_Text = "Select Database" ID = "UI60"></Item>
+		<Item English_Text = "Use Default" ID = "UI61"></Item>
+		<Item English_Text = "Clips Received" ID = "UI62"></Item>
+		<Item English_Text = "&amp;Never Auto Delete" ID = "UI63"></Item>
+		<Item English_Text = "Date Added" ID = "UI64"></Item>
+		<Item English_Text = "Save/Move To Group" ID = "UI65"></Item>
+		<Item English_Text = "E-mail Scott Brogden" ID = "UI66"></Item>
+		<Item English_Text = "Ditto Home Page - ditto-cp.sf.net" ID = "UI67"></Item>
+		<Item English_Text = "Name" ID = "UI68"></Item>
+		<Item English_Text = "IP/Computer Names separated by commas" ID = "UI69"></Item>
+		<Item English_Text = "Network Password" ID = "UI70"></Item>
+		<Item English_Text = "If you are receiving clips from computers where your network password does not match, enter additional network passwords separated by commas" ID = "UI71"></Item>
+		<Item English_Text = "Copy Buffer 4" ID = "UI72"></Item>
+		<Item English_Text = "Copy Buffer 5" ID = "UI73"></Item>
+		<Item English_Text = "Database Size:" ID = "UI74"></Item>
+		<Item English_Text = "Size" ID = "UI75"></Item>
+		<Item English_Text = "Selected Size:" ID = "UI76"></Item>
+		<Item English_Text = "Selected Count:" ID = "UI77"></Item>
+		<Item English_Text = "Count" ID = "UI78"></Item>
+		<Item English_Text = "Send to Friend" ID = "UI79"></Item>
+		<Item English_Text = 'Add to "Send To" menu' ID = "UI80"></Item>
+		<Item English_Text = "Clear Custom Send List" ID = "UI81"></Item>
+		<Item English_Text = "IP or Host Name" ID = "UI82"></Item>
+		<Item English_Text = "Scripts" ID = "UI83"></Item>
+		<Item English_Text = "Run" ID = "UI84"></Item>
+		<Item English_Text = "Desciption" ID = "UI85"></Item>
+		<Item English_Text = "Sample Input" ID = "UI86"></Item>
+		<Item English_Text = "Sample Output" ID = "UI87"></Item>
+		<Item English_Text = "All function must return true/false.  Return true to cancel saving the copy or cancel the paste." ID = "UI88"></Item>
+		<Item English_Text = "Script" ID = "UI89"></Item>
+		<Item English_Text = "Active" ID = "UI90"></Item>
+		<Item English_Text = "ChaiScript (http://chaiscript.com/)" ID = "UI91"></Item>
+		<Item English_Text = "Examples" ID = "UI92"></Item>
+		<Item English_Text = "Credits" ID = "UI93"></Item>
+		<Item English_Text = "Addins" ID = "UI94"></Item>
+		<Item English_Text = "Click" ID = "UI95"></Item>
+		<Item English_Text = "Double Click" ID = "UI96"></Item>
+		<Item English_Text = "Right Click" ID = "UI97"></Item>
+		<Item English_Text = "Middle Click" ID = "UI98"></Item>
+		<Item English_Text = "Delete selected items?  This cannot be undone!" ID = "UI99"></Item>
+		<Item English_Text = "Error registering global hot key\n\nContinue?" ID = "UI100"></Item>
+		<Item English_Text = "Error registering global move to group hot key\n\nContinue?" ID = "UI101"></Item>
+		<Item English_Text = "Running Ditto Updates" ID = "UI102"></Item>
+		<Item English_Text = "Ditto Editor" ID = "UI103"></Item>
+		<Item English_Text = "Error Creating Database" ID = "UI104"></Item>
+		<Item English_Text = "Invalid Database" ID = "UI105"></Item>
+		<Item English_Text = "Error Opening new database" ID = "UI106"></Item>
+		<Item English_Text = "Warning" ID = "UI107"></Item>
+		<Item English_Text = "Options" ID = "UI108"></Item>
+		<Item English_Text = "App name" ID = "UI109"></Item>
+		<Item English_Text = "App Title" ID = "UI110"></Item>
+		<Item English_Text = "New Script" ID = "UI111"></Item>
+		<Item English_Text = "returned false\r\n" ID = "UI112"></Item>
+		<Item English_Text = "Font - %s (%d)" ID = "UI113"></Item>
+		<Item English_Text = "Font - %s" ID = "UI114"></Item>
+		<Item English_Text = "Error loading language file - %s - \n\n%s" ID = "UI115"></Item>
+		<Item English_Text = "The database %s does not exist.\n\nCreate a new database?" ID = "UI116"></Item>
+		<Item English_Text = "Error loading language file - %s - reason = " ID = "UI117"></Item>
+		<Item English_Text = "Error loading theme file - %s - reason = " ID = "UI118"></Item>
+		<Item English_Text = "Language -  %s\nVersion -   %d\nAuthor -   %s\nNotes -   %s" ID = "UI119"></Item>
+		<Item English_Text = "Theme -  %s\nVersion -   %d\nAuthor -   %s\nNotes -   %s" ID = "UI120"></Item>
+		<Item English_Text = "Open Database" ID = "UI121"></Item>
+		<Item English_Text = "Import Clips" ID = "UI122"></Item>
+		<Item English_Text = "Diff Application" ID = "UI123"></Item>
+		<Item English_Text = "Paste Error - %s" ID = "UI124"></Item>
+		<Item English_Text = "Error Sending data to %s\n\n%s" ID = "UI125"></Item>
+		<Item English_Text = "Restore ERROR: %s" ID = "UI126"></Item>
+		<Item English_Text = "Failed to copy file %s to %s" ID = "UI127"></Item>
+		<Item English_Text = "Unpacked database is not a valid Ditto database" ID = "UI128"></Item>
+		<Item English_Text = "Failed to open file %s" ID = "UI129"></Item>
+		<Item English_Text = "Exception: %s" ID = "UI130"></Item>
+		<Item English_Text = "Exception: ... catch" ID = "UI131"></Item>
+		<Item English_Text = "ERROR getting ip/host name position - %s" ID = "UI132"></Item>
+		<Item English_Text = "ERROR opening connection to %s" ID = "UI133"></Item>
+		<Item English_Text = "ERROR SendItem Failed" ID = "UI134"></Item>
+		<Item English_Text = "Error Opening Connection to %s (%s)" ID = "UI135"></Item>
+		<Item English_Text = "ProcessScript exception: %s" ID = "UI136"></Item>
+		<Item English_Text = "ProcessScript exception" ID = "UI137"></Item>
+		<Item English_Text = "Paste exception: %s" ID = "UI138"></Item>
+		<Item English_Text = "Drag drop exception: %s" ID = "UI139"></Item>
+		<Item English_Text = "Drag drop exception 2: %s" ID = "UI140"></Item>
+		<Item English_Text = "Paste generic exception" ID = "UI141"></Item>
+		<Item English_Text = "Drag drop generic exception" ID = "UI142"></Item>
+		<Item English_Text = "Drag drop generic exception 2" ID = "UI143"></Item>
+		<Item English_Text = "Error saving data to database." ID = "UI144"></Item>
+		<Item English_Text = "Error saving main table to database." ID = "UI145"></Item>
+		<Item English_Text = "Unable to find CF_HDROP data in clip" ID = "UI146"></Item>
+		<Item English_Text = "ERROR loading clip formats" ID = "UI147"></Item>
+		<Item English_Text = "    Version " ID = "UI148"></Item>
+		<Item English_Text = "    Sqlite Version " ID = "UI149"></Item>
+		<Item English_Text = "    Exe Path " ID = "UI150"></Item>
+		<Item English_Text = "    DB Path " ID = "UI151"></Item>
+		<Item English_Text = "    Authors - Scott Brogden, sabrogden@users.sourceforge.net" ID = "UI152"></Item>
+		<Item English_Text = " 64bit" ID = "UI153"></Item>
+		<Item English_Text = " 32bit" ID = "UI154"></Item>
+		<Item English_Text = "Friend One" ID = "UI155"></Item>
+		<Item English_Text = "Friend Two" ID = "UI156"></Item>
+		<Item English_Text = "Friend Three" ID = "UI157"></Item>
+		<Item English_Text = "Friend Fore" ID = "UI158"></Item>
+		<Item English_Text = "Friend Five" ID = "UI159"></Item>
+		<Item English_Text = "Friend Six" ID = "UI160"></Item>
+		<Item English_Text = "Friend Seven" ID = "UI161"></Item>
+		<Item English_Text = "Friend Eight" ID = "UI162"></Item>
+		<Item English_Text = "Friend Nine" ID = "UI163"></Item>
+		<Item English_Text = "Friend Ten" ID = "UI164"></Item>
+		<Item English_Text = "Friend Eleven" ID = "UI165"></Item>
+		<Item English_Text = "Friend Twelve" ID = "UI166"></Item>
+		<Item English_Text = "Friend Thirteen" ID = "UI167"></Item>
+		<Item English_Text = "Friend Foreteen" ID = "UI168"></Item>
+		<Item English_Text = "Friend Fifteen" ID = "UI169"></Item>
+		<Item English_Text = "Sending clip to %s" ID = "UI171"></Item>
+		<Item English_Text = "no item selected" ID = "UI172"></Item>
+		<Item English_Text = "\r\nDatabase ID: %d" ID = "UI173"></Item>
+		<Item English_Text = "\r\nAdded: " ID = "UI174"></Item>
+		<Item English_Text = "\r\nLast Used: " ID = "UI175"></Item>
+		<Item English_Text = "\r\nNever Auto Delete" ID = "UI176"></Item>
+		<Item English_Text = "\nQuick Paste = " ID = "UI177"></Item>
+		<Item English_Text = " - Global Shortcut Key" ID = "UI178"></Item>
+		<Item English_Text = " - Sticky In Group" ID = "UI179"></Item>
+		<Item English_Text = " - Sticky" ID = "UI180"></Item>
+		<Item English_Text = "  -  %d.%d.%d (D.H.M)" ID = "UI181"></Item>
+		<Item English_Text = "Ditto Utils" ID = "UI182"></Item>
+		<Item English_Text = "Paste Any Clip As Text" ID = "UI183"></Item>
+		<Item English_Text = "Displays a list of clip formats allowing you to select one and paste the contents as text" ID = "UI184"></Item>
+		<Item English_Text = "Paste As html image link" ID = "UI185"></Item>
+		<Item English_Text = "Converts a CF_DIB or CF_HDROP to a html format for pasting into outlook express" ID = "UI186"></Item>
+		<Item English_Text = "Clear read only flag" ID = "UI187"></Item>
+		<Item English_Text = "Clears read only flag on the types CF_HDROP, or files paths in text" ID = "UI188"></Item>
+		<Item English_Text = "Set read only flag" ID = "UI189"></Item>
+		<Item English_Text = "Sets the read only flag on the types CF_HDROP, or files paths in text" ID = "UI190"></Item>
+		<Item English_Text = "Paste Removing Line Feeds" ID = "UI191"></Item>
+		<Item English_Text = "Removes all line feeds from text and rich text entries" ID = "UI192"></Item>
+		<Item English_Text = "Select Paste Format" ID = "UI193"></Item>
+		<Item English_Text = "Select the clip to paste the clip data as text" ID = "UI194"></Item>
+		<Item English_Text = "Paste as Unicode" ID = "UI195"></Item>
+		<Item English_Text = "%s Ver: %d, Ver2: %d" ID = "UI196"></Item>
+		<Item English_Text = "%s | Length: %d | Words: %d" ID = "UI197"></Item>
+		<Item English_Text = "Ditto Databases (*.db; *.mdb)" ID = "UI198"></Item>
+		<Item English_Text = "Database Files (.MDB)" ID = "UI199"></Item>
+		<Item English_Text = "Exported Ditto Clips (.dto)" ID = "UI200"></Item>
+		<Item English_Text = "PNG Files (*.png)" ID = "UI201"></Item>
+		<Item English_Text = "Bitmap Files (*.bmp)" ID = "UI202"></Item>
+		<Item English_Text = "Text Files (*.txt)" ID = "UI203"></Item>
+		<Item English_Text = "Rich Text Files (*.rtf)" ID = "UI204"></Item>
+		<Item English_Text = "Sending %d of %d" ID = "UI205"></Item>
+		<Item English_Text = "Error sending data request." ID = "UI206"></Item>
+		<Item English_Text = "Error receiving files." ID = "UI207"></Item>
+		<Item English_Text = " MD5 Match Error." ID = "UI208"></Item>
+		<Item English_Text = "No CF_HDROP formats to convert" ID = "UI209"></Item>
+		<Item English_Text = "Error opening file: %s, Error: %s\r\n" ID = "UI210"></Item>
+		<Item English_Text = "File is to large: %s, Size: %s, Max Size: %s\r\n" ID = "UI211"></Item>
+		<Item English_Text = "Error Registering " ID = "UI212"></Item>
+		<Item English_Text = "Error Unregistering " ID = "UI213"></Item>
+		<Item English_Text = " and " ID = "UI214"></Item>
+		<Item English_Text = " cannot be the same." ID = "UI215"></Item>
+	</Ditto_UI_Strings>
 </Ditto_Language_File>

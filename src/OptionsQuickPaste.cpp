@@ -78,6 +78,7 @@ END_MESSAGE_MAP()
 BOOL COptionsQuickPaste::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_pParent = (COptionsSheet *)GetParent();
 	
@@ -120,7 +121,7 @@ BOOL COptionsQuickPaste::OnInitDialog()
 	m_diffPathEditBox.SetWindowText(CGetSetOptions::GetDiffApp());
 
 	CString cs;
-	cs.Format(_T("Font - %s"), m_LogFont.lfFaceName);
+	cs.Format(theApp.m_Language.GetText(_T("Font - %s")), m_LogFont.lfFaceName);
 	m_btFont.SetWindowText(cs);
 
 	if (CGetSetOptions::GetShowIfClipWasPasted())
@@ -219,7 +220,7 @@ void COptionsQuickPaste::OnButtonFont()
 		m_btFont.SetFont(&m_Font);
 
 		CString cs;
-		cs.Format(_T("Font - %s"), m_LogFont.lfFaceName);
+		cs.Format(theApp.m_Language.GetText(_T("Font - %s")), m_LogFont.lfFaceName);
 		m_btFont.SetWindowText(cs);
 	}
 }
@@ -242,7 +243,7 @@ void COptionsQuickPaste::OnButtonDefaultFault()
 	m_btFont.SetFont(&m_Font);
 
 	CString cs;
-	cs.Format(_T("Font - %s"), m_LogFont.lfFaceName);
+	cs.Format(theApp.m_Language.GetText(_T("Font - %s")), m_LogFont.lfFaceName);
 	m_btFont.SetWindowText(cs);
 }	
 
@@ -298,10 +299,10 @@ void COptionsQuickPaste::OnBnClickedButtonTheme()
 	{
 		CString csMessage;
 
-		csMessage.Format(_T("Theme -  %s\n")
+		csMessage.Format(theApp.m_Language.GetText(_T("Theme -  %s\n")
 			_T("Version -   %d\n")
 			_T("Author -   %s\n")
-			_T("Notes -   %s"), csTheme, 
+			_T("Notes -   %s")), csTheme,
 			theme.FileVersion(), 
 			theme.Author(), 
 			theme.Notes());
@@ -311,7 +312,7 @@ void COptionsQuickPaste::OnBnClickedButtonTheme()
 	else
 	{
 		CString csError;
-		csError.Format(_T("Error loading theme file - %s - reason = "), csTheme, theme.LastError());
+		csError.Format(theApp.m_Language.GetText(_T("Error loading theme file - %s - reason = ")), csTheme, theme.LastError());
 
 		MessageBox(csError, _T("Ditto"), MB_OK);
 	}
@@ -328,7 +329,8 @@ void COptionsQuickPaste::OnBnClickedButtonDiffBrowse()
 	memset(szFileName, 0, sizeof(szFileName));
 	memset(&szDir, 0, sizeof(szDir));
 	FileName.lStructSize = sizeof(FileName);
-	FileName.lpstrTitle = _T("Diff Application");
+	CString dialogTitle = theApp.m_Language.GetText(_T("Diff Application"));
+	FileName.lpstrTitle = dialogTitle;
 	FileName.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
 	FileName.nMaxFile = 400;
 	FileName.lpstrFile = szFileName;

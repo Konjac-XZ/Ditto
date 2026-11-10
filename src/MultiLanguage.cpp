@@ -33,6 +33,7 @@ CMultiLanguage::~CMultiLanguage()
 
 void CMultiLanguage::ClearArrays()
 {
+	m_TextMap.RemoveAll();
 	m_csAuthor = "";
 	m_csLangCode = "";
 	m_lFileVersion = 0;
@@ -108,6 +109,68 @@ CString CMultiLanguage::GetString(CString csID, CString csDefault)
 	return pItem->m_csForeignLang;
 }
 
+CString CMultiLanguage::GetText(CString english)
+{
+	CString translated;
+	if (m_TextMap.Lookup(english, translated))
+		return translated;
+
+	// Menu accelerators are supplied by the command, not by the translation.
+	int tab = english.Find(_T('\t'));
+	if (tab >= 0 && m_TextMap.Lookup(english.Left(tab), translated))
+		return translated + english.Mid(tab);
+	return english;
+}
+
+void CMultiLanguage::UpdateDialog(CWnd* window)
+{
+	CString text;
+	window->GetWindowText(text);
+	window->SetWindowText(GetText(text));
+	for (CWnd* child = window->GetWindow(GW_CHILD); child != nullptr; child = child->GetNextWindow())
+	{
+		TCHAR className[64] = {};
+		::GetClassName(child->GetSafeHwnd(), className, _countof(className));
+		CString type(className);
+		// Do not translate edit controls, list contents, or user-supplied data.
+		if (type.CompareNoCase(_T("Button")) == 0 || type.CompareNoCase(_T("Static")) == 0 ||
+			type.CompareNoCase(_T("SysLink")) == 0 || type.CompareNoCase(_T("MfcLink")) == 0)
+		{
+			child->GetWindowText(text);
+			child->SetWindowText(GetText(text));
+		}
+	}
+}
+
+CString CMultiLanguage::GetFileFilter(CString description, CString pattern)
+{
+	CString filter = GetText(description);
+	filter += TCHAR('\0');
+	filter += pattern;
+	filter += TCHAR('\0');
+	filter += TCHAR('\0');
+	return filter;
+}
+
+void CMultiLanguage::UpdateMenu(CMenu* menu)
+{
+	if (menu == nullptr)
+		return;
+	for (int i = 0; i < menu->GetMenuItemCount(); i++)
+	{
+		CString text;
+		menu->GetMenuString(i, text, MF_BYPOSITION);
+		MENUITEMINFO info = {};
+		info.cbSize = sizeof(info);
+		info.fMask = MIIM_STRING;
+		CString translated = GetText(text);
+		info.dwTypeData = translated.GetBuffer();
+		menu->SetMenuItemInfo(i, &info, TRUE);
+		if (CMenu* child = menu->GetSubMenu(i))
+			UpdateMenu(child);
+	}
+}
+
 CString CMultiLanguage::GetGlobalHotKeyString(CString csID, CString csDefault)
 {
 	INT_PTR size = m_GlobalHotKeys.GetSize();
@@ -160,11 +223,13 @@ bool CMultiLanguage::UpdateRightClickMenu(CMenu *pMenu)
 
 bool CMultiLanguage::UpdateGroupsRightClickMenu(CMenu *pMenu)
 {
+	UpdateMenu(pMenu);
 	return UpdateMenuToLanguage(pMenu, m_GroupsRightClickMenu);
 }
 
 bool CMultiLanguage::UpdateTrayIconRightClickMenu(CMenu *pMenu)
 {
+	UpdateMenu(pMenu);
 	return UpdateMenuToLanguage(pMenu, m_TrayIconRightClickMenu);
 }
 
@@ -312,7 +377,7 @@ CMenu * CMultiLanguage::GetMenuPos(CMenu *pMenu, const CString &csLookingForMenu
 	{
 		pMenu->GetMenuString(i, csMenuText, MF_BYPOSITION);
 
-		if(csMenuText == csLookingForMenuText)
+		if(csMenuText == csLookingForMenuText || csMenuText == theApp.m_Language.GetText(csLookingForMenuText))
 		{
 			nMenuPos = i;
 			if (returnChildIfOne)
@@ -379,6 +444,28 @@ bool CMultiLanguage::LoadLanguageFile(CString csFile)
 
 	if(m_bOnlyGetHeader)
 		return true;
+
+	// Index translated resource text from every section, including UI strings
+	// which have no numeric dialog/menu ID. Keep the existing ID-based APIs.
+	for (TiXmlElement* section = ItemHeader->FirstChildElement(); section != nullptr; section = section->NextSiblingElement())
+	{
+		for (TiXmlElement* item = section->FirstChildElement("Item"); item != nullptr; item = item->NextSiblingElement("Item"))
+		{
+			const char* english = item->Attribute("English_Text");
+			const char* foreign = item->GetText();
+			if (english == nullptr || foreign == nullptr || *foreign == '\0')
+				continue;
+			CString source = CTextConvert::Utf8ToUnicode(english);
+			CString translated = CTextConvert::Utf8ToUnicode(foreign);
+			for (CString* value : { &source, &translated })
+			{
+				value->Replace(_T("\\r"), _T("\r"));
+				value->Replace(_T("\\n"), _T("\n"));
+				value->Replace(_T("\\t"), _T("\t"));
+			}
+			m_TextMap.SetAt(source, translated);
+		}
+	}
 
 	bool bRet = LoadSection(*ItemHeader, m_RightClickMenu, "Ditto_Right_Click_Menu");
 	bRet = LoadSection(*ItemHeader, m_GroupsRightClickMenu, "Ditto_Groups_Right_Click_Menu");

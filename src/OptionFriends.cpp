@@ -66,6 +66,7 @@ END_MESSAGE_MAP()
 BOOL COptionFriends::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_pParent = (COptionsSheet *)GetParent();
 	

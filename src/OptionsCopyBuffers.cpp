@@ -50,6 +50,7 @@ END_MESSAGE_MAP()
 BOOL COptionsCopyBuffers::OnInitDialog()
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	CCopyBufferItem Item;
 	
@@ -142,9 +143,9 @@ BOOL COptionsCopyBuffers::OnApply()
 	if(g_HotKeys.FindFirstConflict(NewKeys, &x, &y))
 	{
 		CString str =  g_HotKeys.ElementAt(x)->GetName();
-		str += " and ";
+		str += theApp.m_Language.GetText(_T(" and "));
 		str += g_HotKeys.ElementAt(y)->GetName();
-		str += " cannot be the same.";
+		str += theApp.m_Language.GetText(_T(" cannot be the same."));
 		MessageBox(str);
 		g_HotKeys.SetKeys(keys); // restore the original values
 		return FALSE;

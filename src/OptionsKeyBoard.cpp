@@ -68,6 +68,7 @@ END_MESSAGE_MAP()
 BOOL COptionsKeyBoard::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_CustomeKeysHelp.SetURL(_T("https://github.com/sabrogden/Ditto/wiki/Custom-Key-Strokes"));
 
@@ -153,9 +154,9 @@ BOOL COptionsKeyBoard::OnApply()
 	if(g_HotKeys.FindFirstConflict(NewKeys, &x, &y))
 	{
 		str =  g_HotKeys.ElementAt(x)->GetName();
-		str += " and ";
+		str += theApp.m_Language.GetText(_T(" and "));
 		str += g_HotKeys.ElementAt(y)->GetName();
-		str += " cannot be the same.";
+		str += theApp.m_Language.GetText(_T(" cannot be the same."));
 		MessageBox(str);
 		g_HotKeys.SetKeys(keys); // restore the original values
 		return FALSE;

@@ -65,6 +65,10 @@ public:
 	CString GetQuickPasteKeyboardString(int id, CString csDefault);
 
 	CString GetString(CString csID, CString csDefault);
+	CString GetText(CString english);
+	CString GetFileFilter(CString description, CString pattern);
+	void UpdateDialog(CWnd* window);
+	void UpdateMenu(CMenu* menu);
 
 	CString GetAuthor()	{ return m_csAuthor;		}
 	long	GetVersion(){ return m_lFileVersion;	}
@@ -97,6 +101,7 @@ protected:
 	LANGUAGE_ARRAY m_DeleteClipData;
 
 	LANGUAGE_MAP	m_StringMap;
+	CMap<CString, LPCTSTR, CString, LPCTSTR> m_TextMap;
 
 	CString m_csAuthor;
 	CString m_csNotes;

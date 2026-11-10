@@ -50,6 +50,7 @@ END_MESSAGE_MAP()
 BOOL CScriptEditor::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	SetWindowText(m_title);
 
@@ -101,8 +102,8 @@ BOOL CScriptEditor::OnInitDialog()
 	m_resize.AddControl(IDC_BUTTON_DELETE_SCRIPT, DR_MoveTop);
 	m_resize.AddControl(IDC_BUTTON_ADD_SCRIPT, DR_MoveTop);	
 
-	SetDlgItemText(IDC_EDIT_ACTIVE_APP, _T("App name"));
-	SetDlgItemText(IDC_EDIT_ACTIVE_APP_TITLE, _T("App Title"));	
+	SetDlgItemText(IDC_EDIT_ACTIVE_APP, theApp.m_Language.GetText(_T("App name")));
+	SetDlgItemText(IDC_EDIT_ACTIVE_APP_TITLE, theApp.m_Language.GetText(_T("App Title")));
 
 	return FALSE;
 }
@@ -131,7 +132,7 @@ void CScriptEditor::OnLbnSelchangeListScripts()
 void CScriptEditor::OnBnClickedButtonAddScript()
 {
 	CDittoChaiScriptXmlItem newItem;
-	newItem.m_name = _T("New Script");
+	newItem.m_name = theApp.m_Language.GetText(_T("New Script"));
 	newItem.m_active = true;
 	newItem.m_guid = NewGuidString();
 	m_xml.m_list.push_back(newItem);
@@ -297,7 +298,7 @@ void CScriptEditor::OnBnClickedButtonRun()
 			currentString = clipData.GetUnicodeString().c_str();
 		}
 
-		SetDlgItemText(IDC_EDIT_OUTPUT, _T("returned false\r\n") + currentString);
+		SetDlgItemText(IDC_EDIT_OUTPUT, theApp.m_Language.GetText(_T("returned false\r\n")) + currentString);
 	}
 	else
 	{

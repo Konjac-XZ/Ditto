@@ -1643,7 +1643,7 @@ bool CQListCtrl::ShowFullDescription(bool bFromAuto, bool fromNextPrev)
 					BOOL globalShortCut = q.getIntField(_T("globalShortCut"));
 					if (globalShortCut)
 					{
-						clipData += _T(" - Global Shortcut Key");
+						clipData += theApp.m_Language.GetText(_T(theApp.m_Language.GetText(_T(" - Global Shortcut Key"))));
 					}
 				}
 
@@ -1653,7 +1653,7 @@ bool CQListCtrl::ShowFullDescription(bool bFromAuto, bool fromNextPrev)
 					if (sticky != INVALID_STICKY)
 					{
 						clipData += _T(" | ");
-						clipData += _T(" - Sticky In Group");
+						clipData += theApp.m_Language.GetText(_T(" - Sticky In Group"));
 					}
 				}
 				else
@@ -1662,7 +1662,7 @@ bool CQListCtrl::ShowFullDescription(bool bFromAuto, bool fromNextPrev)
 					if (sticky != INVALID_STICKY)
 					{
 						clipData += _T(" | ");
-						clipData += _T(" - Sticky");
+						clipData += theApp.m_Language.GetText(_T(" - Sticky"));
 					}
 				}
 

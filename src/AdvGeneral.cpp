@@ -167,6 +167,7 @@ END_MESSAGE_MAP()
 BOOL CAdvGeneral::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_propertyGrid.ModifyStyle(0, WS_CLIPCHILDREN);
 

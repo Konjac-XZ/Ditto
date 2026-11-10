@@ -73,12 +73,12 @@ BOOL CProcessPaste::DoPaste()
 	{
 		TCHAR szCause[255];
 		ex->GetErrorMessage(szCause, 255);
-		m_lastErrorMessage.Format(_T("Paste exception: %s"), szCause);
+		m_lastErrorMessage.Format(theApp.m_Language.GetText(_T("Paste exception: %s")), szCause);
 		Log(m_lastErrorMessage);
 	}
 	catch (...) 
 	{
-		m_lastErrorMessage = _T("Paste generic exception");
+		m_lastErrorMessage = theApp.m_Language.GetText(_T("Paste generic exception"));
 		Log(m_lastErrorMessage);
 	}
 
@@ -108,12 +108,12 @@ BOOL CProcessPaste::DoDrag()
 	{
 		TCHAR szCause[255];
 		ex->GetErrorMessage(szCause, 255);
-		m_lastErrorMessage.Format(_T("Drag drop exception: %s"), szCause);
+		m_lastErrorMessage.Format(theApp.m_Language.GetText(_T("Drag drop exception: %s")), szCause);
 		Log(m_lastErrorMessage);
 	}
 	catch (...)
 	{
-		m_lastErrorMessage = _T("Drag drop generic exception");
+		m_lastErrorMessage = theApp.m_Language.GetText(_T("Drag drop generic exception"));
 		Log(m_lastErrorMessage);
 	}
 
@@ -128,12 +128,12 @@ BOOL CProcessPaste::DoDrag()
 	{
 		TCHAR szCause[255];
 		ex->GetErrorMessage(szCause, 255);
-		m_lastErrorMessage.Format(_T("Drag drop exception 2: %s"), szCause);
+		m_lastErrorMessage.Format(theApp.m_Language.GetText(_T("Drag drop exception 2: %s")), szCause);
 		Log(m_lastErrorMessage);
 	}
 	catch (...)
 	{
-		m_lastErrorMessage = _T("Drag drop generic exception 2");
+		m_lastErrorMessage = theApp.m_Language.GetText(_T("Drag drop generic exception 2"));
 		Log(m_lastErrorMessage);
 	}
 

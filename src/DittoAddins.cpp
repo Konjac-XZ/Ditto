@@ -119,6 +119,7 @@ bool CDittoAddins::AddPrePasteAddinsToMenu(CMenu *pMenu)
 
 	if(bRet)
 	{
+		theApp.m_Language.UpdateMenu(CMenu::FromHandle(AllAddinsMenu));
 		pMenu->InsertMenu(17, MF_BYPOSITION | MF_SEPARATOR);
 		pMenu->InsertMenu(18, MF_BYPOSITION|MF_ENABLED|MF_STRING|MF_POPUP, (UINT_PTR)AllAddinsMenu, theApp.m_Language.GetString("Add_Ins", "Add-Ins"));
 	}
@@ -158,13 +159,13 @@ void CDittoAddins::AboutScreenText(CStringArray &arr)
 		if(pAddin)
 		{
 			CString csLine;
-			csLine.Format(_T("%s Ver: %d, Ver2: %d"), pAddin->DisplayName(), pAddin->Version(), pAddin->PrivateVersion());
+			csLine.Format(theApp.m_Language.GetText(_T("%s Ver: %d, Ver2: %d")), pAddin->DisplayName(), pAddin->Version(), pAddin->PrivateVersion());
 			arr.Add(csLine);
 			INT_PTR subCount = pAddin->m_PrePasteFunctions.size();
 			for(int x = 0; x < subCount; x++)
 			{
 				CString csLine2;
-				csLine2.Format(_T("    %s (%s)"), pAddin->m_PrePasteFunctions[x].m_csDisplayName, pAddin->m_PrePasteFunctions[x].m_csDetailDescription);
+				csLine2.Format(_T("    %s (%s)"), theApp.m_Language.GetText(pAddin->m_PrePasteFunctions[x].m_csDisplayName), theApp.m_Language.GetText(pAddin->m_PrePasteFunctions[x].m_csDetailDescription));
 				arr.Add(csLine2);
 			}
 			arr.Add("");

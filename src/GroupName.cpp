@@ -51,6 +51,7 @@ void CGroupName::OnOK()
 BOOL CGroupName::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	CWnd *pWnd = GetDlgItem(IDC_NAME);
 	if(pWnd)

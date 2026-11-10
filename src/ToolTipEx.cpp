@@ -238,7 +238,7 @@ BOOL CToolTipEx::Show(CPoint point)
 	if (m_csText.GetLength())
 	{
 		int wordCount = WordCount(m_csText);
-		m_clipData = StrF(_T("%s | Length: %d | Words: %d"), m_originalClipData, m_csText.GetLength(), wordCount);
+		m_clipData = StrF(theApp.m_Language.GetText(_T("%s | Length: %d | Words: %d")), m_originalClipData, m_csText.GetLength(), wordCount);
 	}
 
 	m_clipDataStatic.SetWindowText(m_clipData);
@@ -1174,6 +1174,7 @@ void CToolTipEx::OnOptions()
 	GetCursorPos(&pp);
 	if(cmPopUp.LoadMenu(IDR_DESC_OPTIONS_MENU) != 0)
 	{
+		theApp.m_Language.UpdateMenu(&cmPopUp);
 		cmSubMenu = cmPopUp.GetSubMenu(0);
 		if(!cmSubMenu)
 		{

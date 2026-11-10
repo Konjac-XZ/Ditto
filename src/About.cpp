@@ -56,6 +56,7 @@ END_MESSAGE_MAP()
 BOOL CAbout::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_List.AddString(_T("Ditto"));
 
@@ -63,39 +64,39 @@ BOOL CAbout::OnInitDialog()
 	CString cs = GetVersionString(runningVersion);
 
 	CString csText;
-	csText = "    Version " + cs;
+	csText = theApp.m_Language.GetText(_T("    Version ")) + cs;
 #if _WIN64
-	csText += " 64bit";
+	csText += theApp.m_Language.GetText(_T(" 64bit"));
 #else
-	csText += " 32bit";
+	csText += theApp.m_Language.GetText(_T(" 32bit"));
 #endif
 	m_List.AddString(csText);
 
 	const char *SqliteVersion = sqlite3_libversion();
-	csText = "    Sqlite Version ";
+	csText = theApp.m_Language.GetText(_T("    Sqlite Version "));
 	csText += SqliteVersion;
 	m_List.AddString(csText);
 
 	cs = CGetSetOptions::GetExeFileName();;
-	csText = "    Exe Path " + cs;
+	csText = theApp.m_Language.GetText(_T("    Exe Path ")) + cs;
 	m_List.AddString(csText);
 
 	cs = CGetSetOptions::GetDBPath();
-	csText = "    DB Path " + cs;
+	csText = theApp.m_Language.GetText(_T("    DB Path ")) + cs;
 	m_List.AddString(csText);
 
 	m_List.AddString(_T(""));
 
-	m_List.AddString(_T("Credits"));
+	m_List.AddString(theApp.m_Language.GetText(_T("Credits")));
 	
-	cs = "    Authors - Scott Brogden, sabrogden@users.sourceforge.net";
+	cs = theApp.m_Language.GetText(_T("    Authors - Scott Brogden, sabrogden@users.sourceforge.net"));
 	m_List.AddString(cs);
 	cs = "            - Kevin Edwards, ingenuus@users.sourceforge.net";
 	m_List.AddString(cs);
 
 	m_List.AddString(_T(""));
 
-	m_List.AddString(_T("Addins"));
+	m_List.AddString(theApp.m_Language.GetText(_T("Addins")));
 
 	//Show what addins are loaded
 	CStringArray arr;

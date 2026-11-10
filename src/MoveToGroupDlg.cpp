@@ -51,6 +51,7 @@ END_MESSAGE_MAP()
 BOOL CMoveToGroupDlg::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	if(!m_windowTitle.IsEmpty())
 	{

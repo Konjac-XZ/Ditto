@@ -38,6 +38,7 @@ END_MESSAGE_MAP()
 BOOL GlobalClips::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	theApp.m_Language.UpdateGlobalHotKeys(this);
 

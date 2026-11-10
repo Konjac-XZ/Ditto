@@ -74,6 +74,7 @@ END_MESSAGE_MAP()
 BOOL CCopyProperties::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	//remove the default icon in top left of window
 	int extendedStyle = GetWindowLong(m_hWnd, GWL_EXSTYLE);
@@ -326,7 +327,7 @@ void CCopyProperties::OnOK()
 
 				if(CheckGlobalHotKey(clip) == FALSE)
 				{
-					if(MessageBox(_T("Error registering global hot key\n\nContinue?"), _T(""), MB_OKCANCEL |MB_ICONWARNING) != IDOK)
+					if(MessageBox(theApp.m_Language.GetText(_T("Error registering global hot key\n\nContinue?")), _T(""), MB_OKCANCEL |MB_ICONWARNING) != IDOK)
 					{
 						return;
 					}
@@ -334,7 +335,7 @@ void CCopyProperties::OnOK()
 
 				if(CheckMoveToGroupGlobalHotKey(clip) == FALSE)
 				{
-					if(MessageBox(_T("Error registering global move to group hot key\n\nContinue?"), _T(""), MB_OKCANCEL |MB_ICONWARNING) != IDOK)
+					if(MessageBox(theApp.m_Language.GetText(_T("Error registering global move to group hot key\n\nContinue?")), _T(""), MB_OKCANCEL |MB_ICONWARNING) != IDOK)
 					{
 						return;
 					}

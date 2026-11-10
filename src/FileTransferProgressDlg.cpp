@@ -53,6 +53,7 @@ void CFileTransferProgressDlg::PostNcDestroy()
 BOOL CFileTransferProgressDlg::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	m_FileCopy.Open(IDR_FILE_COPY);
 	m_FileCopy.Play(0, -1, -1);

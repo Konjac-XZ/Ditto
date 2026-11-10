@@ -89,6 +89,7 @@ END_MESSAGE_MAP()
 BOOL COptionsGeneral::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	CString url = _T("https://github.com/sabrogden/Ditto/wiki/Environment-Variables");
 
@@ -137,7 +138,7 @@ BOOL COptionsGeneral::OnInitDialog()
 	CGetSetOptions::GetFont(m_LogFont);	
 
 	CString cs;
-	cs.Format(_T("Font - %s (%d)"), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
+	cs.Format(theApp.m_Language.GetText(_T("Font - %s (%d)")), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
 	m_btFont.SetWindowText(cs);
 
 	FillThemes();
@@ -253,7 +254,7 @@ BOOL COptionsGeneral::OnApply()
 		if(!theApp.m_Language.LoadLanguageFile(csLanguage))
 		{
 			CString cs;
-			cs.Format(_T("Error loading language file - %s - \n\n%s"), csLanguage, theApp.m_Language.m_csLastError);
+			cs.Format(theApp.m_Language.GetText(_T("Error loading language file - %s - \n\n%s")), csLanguage, theApp.m_Language.m_csLastError);
 
 			MessageBox(cs, _T("Ditto"), MB_OK);
 		}
@@ -270,7 +271,7 @@ BOOL COptionsGeneral::OnApply()
 		if(FileExists(resolvedPath) == FALSE)
 		{
 			CString cs;
-			cs.Format(_T("The database %s does not exist.\n\nCreate a new database?"), resolvedPath);
+			cs.Format(theApp.m_Language.GetText(_T("The database %s does not exist.\n\nCreate a new database?")), resolvedPath);
 
 			if(MessageBox(cs, _T("Ditto"), MB_OKCANCEL) == IDOK)
 			{
@@ -280,7 +281,7 @@ BOOL COptionsGeneral::OnApply()
 					bOpenNewDatabase = true;
 				}
 				else
-					MessageBox(_T("Error Creating Database"));
+					MessageBox(theApp.m_Language.GetText(_T("Error Creating Database")));
 			}
 			else
 			{
@@ -291,7 +292,7 @@ BOOL COptionsGeneral::OnApply()
 		{
 			if(ValidDB(resolvedPath) == FALSE)
 			{
-				MessageBox(_T("Invalid Database"), _T("Ditto"), MB_OK);
+				MessageBox(theApp.m_Language.GetText(_T("Invalid Database")), _T("Ditto"), MB_OK);
 				m_ePath.SetFocus();
 				return FALSE;
 			}
@@ -307,7 +308,7 @@ BOOL COptionsGeneral::OnApply()
 
 			if(OpenDatabase(resolvedPath) == FALSE)
 			{
-				MessageBox(_T("Error Opening new database"), _T("Ditto"), MB_OK);
+				MessageBox(theApp.m_Language.GetText(_T("Error Opening new database")), _T("Ditto"), MB_OK);
 				m_ePath.SetFocus();
 				return FALSE;
 			}
@@ -382,12 +383,14 @@ void COptionsGeneral::OnGetPath()
 	memset(szFileName, 0, sizeof(szFileName));
 	memset(&szDir, 0, sizeof(szDir));
 	FileName.lStructSize = sizeof(FileName);
-	FileName.lpstrTitle = _T("Open Database");
+	CString dialogTitle = theApp.m_Language.GetText(_T("Open Database"));
+	FileName.lpstrTitle = dialogTitle;
 	FileName.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
 	FileName.nMaxFile = 400;
 	FileName.lpstrFile = szFileName;
 	FileName.lpstrInitialDir = szDir;
-	FileName.lpstrFilter = _T("Ditto Databases (*.db; *.mdb)\0*.db;*.mdb\0\0");
+	CString dialogFilter = theApp.m_Language.GetFileFilter(theApp.m_Language.GetText(_T("Ditto Databases (*.db; *.mdb)")), _T("*.db;*.mdb"));
+	FileName.lpstrFilter = dialogFilter;
 	FileName.lpstrDefExt = _T("db");
 	FileName.hwndOwner = m_hWnd;
 
@@ -399,7 +402,7 @@ void COptionsGeneral::OnGetPath()
 	{
 		if(ValidDB(csPath) == FALSE)
 		{
-			MessageBox(_T("Invalid Database"), _T("Ditto"), MB_OK);
+			MessageBox(theApp.m_Language.GetText(_T("Invalid Database")), _T("Ditto"), MB_OK);
 			m_ePath.SetFocus();
 		}
 		else
@@ -428,10 +431,10 @@ void COptionsGeneral::OnButtonAbout()
 	{
 		CString csMessage;
 
-		csMessage.Format(_T("Language -  %s\n")
+		csMessage.Format(theApp.m_Language.GetText(_T("Language -  %s\n")
 						 _T("Version -   %d\n")
 						 _T("Author -   %s\n")
-						 _T("Notes -   %s"), csLanguage, 
+						 _T("Notes -   %s")), csLanguage,
 									   Lang.GetVersion(), 
 									   Lang.GetAuthor(), 
 									   Lang.GetNotes());
@@ -441,7 +444,7 @@ void COptionsGeneral::OnButtonAbout()
 	else
 	{
 		CString csError;
-		csError.Format(_T("Error loading language file - %s - reason = "), csLanguage, Lang.m_csLastError);
+		csError.Format(theApp.m_Language.GetText(_T("Error loading language file - %s - reason = ")), csLanguage, Lang.m_csLastError);
 
 		MessageBox(csError, _T("Ditto"), MB_OK);
 	}
@@ -552,10 +555,10 @@ void COptionsGeneral::OnBnClickedButtonTheme()
 	{
 		CString csMessage;
 
-		csMessage.Format(_T("Theme -  %s\n")
+		csMessage.Format(theApp.m_Language.GetText(_T("Theme -  %s\n")
 			_T("Version -   %d\n")
 			_T("Author -   %s\n")
-			_T("Notes -   %s"), csTheme,
+			_T("Notes -   %s")), csTheme,
 			theme.FileVersion(),
 			theme.Author(),
 			theme.Notes());
@@ -565,7 +568,7 @@ void COptionsGeneral::OnBnClickedButtonTheme()
 	else
 	{
 		CString csError;
-		csError.Format(_T("Error loading theme file - %s - reason = "), csTheme, theme.LastError());
+		csError.Format(theApp.m_Language.GetText(_T("Error loading theme file - %s - reason = ")), csTheme, theme.LastError());
 
 		MessageBox(csError, _T("Ditto"), MB_OK);
 	}
@@ -582,7 +585,7 @@ void COptionsGeneral::OnBnClickedButtonDefaultFault()
 	STRCPY(m_LogFont.lfFaceName, _T("Segoe UI"));
 		
 	CString cs;
-	cs.Format(_T("Font - %s (%d)"), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
+	cs.Format(theApp.m_Language.GetText(_T("Font - %s (%d)")), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
 	m_btFont.SetWindowText(cs);	
 }
 
@@ -610,7 +613,7 @@ void COptionsGeneral::OnBnClickedButtonFont()
 		m_LogFont.lfHeight = dpi.UnScale(m_LogFont.lfHeight);
 		
 		CString cs;
-		cs.Format(_T("Font - %s (%d)"), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
+		cs.Format(theApp.m_Language.GetText(_T("Font - %s (%d)")), m_LogFont.lfFaceName, GetFontSize(m_hWnd, m_LogFont));
 		m_btFont.SetWindowText(cs);
 	}
 }

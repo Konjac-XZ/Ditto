@@ -83,6 +83,7 @@ BOOL COptionsTypes::OnApply()
 BOOL COptionsTypes::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	try
 	{

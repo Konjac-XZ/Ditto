@@ -37,6 +37,8 @@ static char THIS_FILE[] = __FILE__;
 
 #define QPASTE_TITLE			"Ditto"
 
+static UINT WM_TRANSLATE_ADDIN_DIALOG = ::RegisterWindowMessage(_T("Ditto.TranslateAddinDialog.v1"));
+
 #define ID_LIST_HEADER			0x201
 #define ID_EDIT_SEARCH			0x202
 #define ID_CANCEL				0x203
@@ -94,6 +96,7 @@ CQPasteWnd::~CQPasteWnd()
 }
 
 BEGIN_MESSAGE_MAP(CQPasteWnd, CWndEx)
+	ON_REGISTERED_MESSAGE(WM_TRANSLATE_ADDIN_DIALOG, OnTranslateAddinDialog)
 	//{{AFX_MSG_MAP(CQPasteWnd)
 	ON_WM_ERASEBKGND()
 	ON_WM_CREATE()
@@ -1080,7 +1083,7 @@ BOOL CQPasteWnd::OpenID(int id, CSpecialPasteOptions pasteOptions)
 	else
 	{
 		CString errorMessage;
-		errorMessage.Format(_T("Paste Error - %s"), paste.m_lastErrorMessage);
+		errorMessage.Format(theApp.m_Language.GetText(_T("Paste Error - %s")), paste.m_lastErrorMessage);
 		m_popupMsg.Show(errorMessage, CPoint(0, 0), true);
 		SetTimer(TIMER_ERROR_MSG, CGetSetOptions::GetErrorMsgPopupTimeout(), NULL);
 	}
@@ -1133,7 +1136,7 @@ BOOL CQPasteWnd::OpenSelection(CSpecialPasteOptions pasteOptions)
 	else
 	{
 		CString errorMessage;
-		errorMessage.Format(_T("Paste Error - %s"), paste.m_lastErrorMessage);
+		errorMessage.Format(theApp.m_Language.GetText(_T("Paste Error - %s")), paste.m_lastErrorMessage);
 		m_popupMsg.Show(errorMessage, CPoint(0, 0), true);
 		SetTimer(TIMER_ERROR_MSG, CGetSetOptions::GetErrorMsgPopupTimeout(), NULL);
 	}
@@ -1700,6 +1703,7 @@ void CQPasteWnd::ShowRightClickMenu()
 	GetCursorPos(&pp);
 	if (cmPopUp.LoadMenu(IDR_QUICK_PASTE) != 0)
 	{
+		theApp.m_Language.UpdateMenu(&cmPopUp);
 		cmSubMenu = cmPopUp.GetSubMenu(0);
 		if (!cmSubMenu)
 		{
@@ -2162,6 +2166,19 @@ void CQPasteWnd::OnMenuDelete()
 void CQPasteWnd::OnMenuPositioningAtcaret()
 {
 	CGetSetOptions::SetQuickPastePosition(POS_AT_CARET);
+}
+
+LRESULT CQPasteWnd::OnTranslateAddinDialog(WPARAM wParam, LPARAM)
+{
+	HWND window = reinterpret_cast<HWND>(wParam);
+	DWORD processId = 0;
+	::GetWindowThreadProcessId(window, &processId);
+	if (::IsWindow(window) && processId == ::GetCurrentProcessId())
+	{
+		theApp.m_Language.UpdateDialog(CWnd::FromHandle(window));
+		return TRUE;
+	}
+	return FALSE;
 }
 
 void CQPasteWnd::OnMenuPositioningAtcursor()
@@ -2800,7 +2817,7 @@ BOOL CQPasteWnd::SendToFriendbyPos(int nPos, CString override_IP_Host)
 		if (Info.m_csIP != _T(""))
 		{
 			CPopup Popup(0, 0, m_hWnd);
-			Popup.Show(StrF(_T("Sending clip to %s"), Info.m_csIP));
+			Popup.Show(StrF(theApp.m_Language.GetText(_T("Sending clip to %s")), Info.m_csIP));
 
 			Info.m_pPopup = &Popup;
 
@@ -2823,7 +2840,7 @@ BOOL CQPasteWnd::SendToFriendbyPos(int nPos, CString override_IP_Host)
 
 			if (SendToFriend(Info) == FALSE)
 			{
-				MessageBox(StrF(_T("Error Sending data to %s\n\n%s"), Info.m_csIP, Info.m_csErrorText), _T("Ditto"), MB_OK | MB_TOPMOST);
+				MessageBox(StrF(theApp.m_Language.GetText(_T("Error Sending data to %s\n\n%s")), Info.m_csIP, Info.m_csErrorText), _T("Ditto"), MB_OK | MB_TOPMOST);
 			}
 			else
 			{
@@ -5928,7 +5945,7 @@ void CQPasteWnd::OnGetToolTipText(NMHDR* pNMHDR, LRESULT* pResult)
 
 	if (pInfo->lItem < 0)
 	{
-		CString cs("no item selected");
+		CString cs(theApp.m_Language.GetText(_T("no item selected")));
 
 		lstrcpyn(pInfo->pszText, cs, pInfo->cchTextMax);
 		if (cs.GetLength() > pInfo->cchTextMax)
@@ -5970,24 +5987,24 @@ void CQPasteWnd::OnGetToolTipText(NMHDR* pNMHDR, LRESULT* pResult)
 				q.getFloatField(_T("stickyClipOrder")), q.getFloatField(_T("stickyClipGroupOrder")));
 #endif 
 
-			clipData += StrF(_T("\r\nDatabase ID: %d"), q.getIntField(_T("lID")));
+			clipData += StrF(theApp.m_Language.GetText(_T("\r\nDatabase ID: %d")), q.getIntField(_T("lID")));
 
 			COleDateTime time((time_t)q.getInt64Field(_T("lDate")));
-			clipData += "\r\nAdded: " + time.Format();
+			clipData += theApp.m_Language.GetText(_T("\r\nAdded: ")) + time.Format();
 
 			COleDateTime modified((time_t)q.getInt64Field(_T("lastPasteDate")));
-			clipData += "\r\nLast Used: " + modified.Format();
+			clipData += theApp.m_Language.GetText(_T("\r\nLast Used: ")) + modified.Format();
 
 			if (q.getIntField(_T("lDontAutoDelete")) > 0)
 			{
-				clipData += "\r\nNever Auto Delete";
+				clipData += theApp.m_Language.GetText(_T("\r\nNever Auto Delete"));
 			}
 
 			CString csQuickPaste = q.getStringField(_T("QuickPasteText"));
 
 			if (csQuickPaste.IsEmpty() == FALSE)
 			{
-				clipData += "\nQuick Paste = ";
+				clipData += theApp.m_Language.GetText(_T("\nQuick Paste = "));
 				clipData += csQuickPaste;
 			}
 
@@ -6000,7 +6017,7 @@ void CQPasteWnd::OnGetToolTipText(NMHDR* pNMHDR, LRESULT* pResult)
 				BOOL globalShortCut = q.getIntField(_T("globalShortCut"));
 				if (globalShortCut)
 				{
-					clipData += " - Global Shortcut Key";
+					clipData += theApp.m_Language.GetText(_T(" - Global Shortcut Key"));
 				}
 			}
 
@@ -6010,7 +6027,7 @@ void CQPasteWnd::OnGetToolTipText(NMHDR* pNMHDR, LRESULT* pResult)
 				if (sticky != INVALID_STICKY)
 				{
 					clipData += "\r\n";
-					clipData += _T(" - Sticky In Group");
+					clipData += theApp.m_Language.GetText(_T(" - Sticky In Group"));
 				}
 			}
 			else
@@ -6019,7 +6036,7 @@ void CQPasteWnd::OnGetToolTipText(NMHDR* pNMHDR, LRESULT* pResult)
 				if (sticky != INVALID_STICKY)
 				{
 					clipData += "\r\n";
-					clipData += _T(" - Sticky");
+					clipData += theApp.m_Language.GetText(_T(" - Sticky"));
 				}
 			}
 
@@ -7262,6 +7279,7 @@ void CQPasteWnd::OnSystemButton()
 	GetCursorPos(&pp);
 	if (cmPopUp.LoadMenu(IDR_QUICK_PASTE_SYSTEM_MENU) != 0)
 	{
+		theApp.m_Language.UpdateMenu(&cmPopUp);
 		cmSubMenu = cmPopUp.GetSubMenu(0);
 		if (!cmSubMenu)
 		{

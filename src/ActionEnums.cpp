@@ -437,6 +437,9 @@ CString ActionEnums::EnumDescription(ActionEnumValues value)
 	case PASTE_AS_IMAGE:
 		val = "Paste as Image";
 		break;
+	case PASTE_POSIXIFY_PATHS:
+		val = "Paste POSIX Paths";
+		break;
 	case SHOW_STARRED_CLIPS:
 		val = "Show Starred Clips";
 		break;

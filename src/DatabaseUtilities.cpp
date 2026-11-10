@@ -570,7 +570,7 @@ BOOL BackupDB(CString dbPath, CString backupPath)
 	if (errorMessage != _T(""))
 	{
 		CString cs;
-		cs.Format(_T("Restore ERROR: %s"), errorMessage);
+		cs.Format(theApp.m_Language.GetText(_T("Restore ERROR: %s")), errorMessage);
 		::SendMessage(theApp.m_MainhWnd, WM_SHOW_ERROR_MSG, (WPARAM)cs.GetBuffer(cs.GetLength()), 0);
 		cs.ReleaseBuffer();
 	}
@@ -661,34 +661,34 @@ BOOL RestoreDB(CString backupPath)
 				}
 				else
 				{
-					errorMessage.Format(_T("Failed to copy file %s to %s"), tempPath, newFullPath);
+					errorMessage.Format(theApp.m_Language.GetText(_T("Failed to copy file %s to %s")), tempPath, newFullPath);
 				}
 			}
 			else
 			{
-				errorMessage.Format(_T("Unpacked database is not a valid Ditto database"));
+				errorMessage.Format(theApp.m_Language.GetText(_T("Unpacked database is not a valid Ditto database")));
 			}
 		}
 		else
 		{
-			errorMessage.Format(_T("Failed to open file %s"), tempPath);
+			errorMessage.Format(theApp.m_Language.GetText(_T("Failed to open file %s")), tempPath);
 		}
 	}
 	catch (CFileException* pEx)
 	{
 		TCHAR cause[255];
 		pEx->GetErrorMessage(cause, 255);
-		errorMessage.Format(_T("Exception: %s"), cause);
+		errorMessage.Format(theApp.m_Language.GetText(_T("Exception: %s")), cause);
 	}
 	catch (...)
 	{
-		errorMessage.Format(_T("Exception: ... catch"));
+		errorMessage.Format(theApp.m_Language.GetText(_T("Exception: ... catch")));
 	}
 
 	if (errorMessage != _T(""))
 	{
 		CString cs;
-		cs.Format(_T("Restore ERROR: %s"), errorMessage);
+		cs.Format(theApp.m_Language.GetText(_T("Restore ERROR: %s")), errorMessage);
 		::SendMessage(theApp.m_MainhWnd, WM_SHOW_ERROR_MSG, (WPARAM)cs.GetBuffer(cs.GetLength()), 0);
 		cs.ReleaseBuffer();
 	}

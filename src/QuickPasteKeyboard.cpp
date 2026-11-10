@@ -64,36 +64,47 @@ END_MESSAGE_MAP()
 BOOL CQuickPasteKeyboard::OnInitDialog()
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	InitListCtrlCols();
 	LoadItems();
 
-	int pos = m_mouseType1.AddString(_T("Click"));
+	int pos = m_mouseType1.AddString(theApp.m_Language.GetText(_T("Click")));
 	m_mouseType1.SetItemData(pos, VK_MOUSE_CLICK);
 
-	pos = m_mouseType1.AddString(_T("Double Click"));
+	pos = m_mouseType1.AddString(theApp.m_Language.GetText(_T("Double Click")));
 	m_mouseType1.SetItemData(pos, VK_MOUSE_DOUBLE_CLICK);
 
-	pos = m_mouseType1.AddString(_T("Right Click"));
+	pos = m_mouseType1.AddString(theApp.m_Language.GetText(_T("Right Click")));
 	m_mouseType1.SetItemData(pos, VK_MOUSE_RIGHT_CLICK);
 
-	pos = m_mouseType1.AddString(_T("Middle Click"));
+	pos = m_mouseType1.AddString(theApp.m_Language.GetText(_T("Middle Click")));
 	m_mouseType1.SetItemData(pos, VK_MOUSE_MIDDLE_CLICK);
 
-	pos = m_mouseType2.AddString(_T("Click"));
+	pos = m_mouseType2.AddString(theApp.m_Language.GetText(_T("Click")));
 	m_mouseType2.SetItemData(pos, VK_MOUSE_CLICK);
 
-	pos = m_mouseType2.AddString(_T("Double Click"));
+	pos = m_mouseType2.AddString(theApp.m_Language.GetText(_T("Double Click")));
 	m_mouseType2.SetItemData(pos, VK_MOUSE_DOUBLE_CLICK);
 
-	pos = m_mouseType2.AddString(_T("Right Click"));
+	pos = m_mouseType2.AddString(theApp.m_Language.GetText(_T("Right Click")));
 	m_mouseType2.SetItemData(pos, VK_MOUSE_RIGHT_CLICK);
 
-	pos = m_mouseType2.AddString(_T("Middle Click"));
+	pos = m_mouseType2.AddString(theApp.m_Language.GetText(_T("Middle Click")));
 	m_mouseType2.SetItemData(pos, VK_MOUSE_MIDDLE_CLICK);
 
-	m_mouseType1.SetCurSel(0);
-	m_mouseType2.SetCurSel(0);
+	// Translated labels are sorted; select the default by its stable mouse code.
+	for (CComboBox* combo : { &m_mouseType1, &m_mouseType2 })
+	{
+		for (int i = 0; i < combo->GetCount(); i++)
+		{
+			if (combo->GetItemData(i) == VK_MOUSE_CLICK)
+			{
+				combo->SetCurSel(i);
+				break;
+			}
+		}
+	}
 
 	//SetWindowText(_T("Quick Paste Shortcuts"));
 

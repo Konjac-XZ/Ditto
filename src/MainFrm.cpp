@@ -156,6 +156,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	}
 
 	theApp.m_Language.UpdateTrayIconRightClickMenu(&m_trayIcon.GetMenu());
+	theApp.m_Language.UpdateMenu(GetMenu());
 	
     //Only if in release
     #ifndef _DEBUG

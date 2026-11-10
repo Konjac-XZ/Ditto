@@ -371,6 +371,7 @@ protected:
     afx_msg void OnMenuTransparencyNone();
     afx_msg void OnMenuDelete();
     afx_msg void OnMenuPositioningAtcaret();
+	afx_msg LRESULT OnTranslateAddinDialog(WPARAM wParam, LPARAM lParam);
     afx_msg void OnMenuPositioningAtcursor();
     afx_msg void OnMenuPositioningAtpreviousposition();
     afx_msg void OnMenuOptions();

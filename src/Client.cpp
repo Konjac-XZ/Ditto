@@ -28,17 +28,17 @@ BOOL SendToFriend(CSendToFriendInfo &Info)
 
 	if(Info.m_csIP == _T(""))	
 	{
-		Info.m_csErrorText = StrF(_T("ERROR getting ip/host name position - %s"), Info.m_csIP);
+		Info.m_csErrorText = StrF(theApp.m_Language.GetText(_T("ERROR getting ip/host name position - %s")), Info.m_csIP);
 		LogSendRecieveInfo(Info.m_csErrorText);
 		return FALSE;
 	}
 
-	LogSendRecieveInfo(StrF(_T("Sending clip to %s"), Info.m_csIP));
+	LogSendRecieveInfo(StrF(theApp.m_Language.GetText(_T("Sending clip to %s")), Info.m_csIP));
 	CClient client;
 
 	if(client.OpenConnection(Info.m_csIP) == FALSE)
 	{
-		Info.m_csErrorText = StrF(_T("ERROR opening connection to %s"), Info.m_csIP);
+		Info.m_csErrorText = StrF(theApp.m_Language.GetText(_T("ERROR opening connection to %s")), Info.m_csIP);
 		LogSendRecieveInfo(Info.m_csErrorText);
 		return FALSE;
 	}
@@ -61,7 +61,7 @@ BOOL SendToFriend(CSendToFriendInfo &Info)
 
 		if(Info.m_pPopup)
 		{
-			Info.m_pPopup->SendToolTipText(StrF(_T("Sending %d of %d"), i+1, count));
+			Info.m_pPopup->SendToolTipText(StrF(theApp.m_Language.GetText(_T("Sending %d of %d")), i+1, count));
 		}
 
 		MSG	msg;
@@ -75,7 +75,7 @@ BOOL SendToFriend(CSendToFriendInfo &Info)
 
 		if(client.SendItem(pClip, Info.m_manualSend) == FALSE)
 		{
-			Info.m_csErrorText = "ERROR SendItem Failed";
+			Info.m_csErrorText = theApp.m_Language.GetText(_T("ERROR SendItem Failed"));
 			LogSendRecieveInfo(Info.m_csErrorText);
 
 			return FALSE;
@@ -333,7 +333,7 @@ HGLOBAL CClient::RequestCopiedFiles(CClipFormat &HDropFormat, CString csIP, CStr
 	{
 		if(OpenConnection(requestFrom) == FALSE)
 		{
-			csErrorString.Format(_T("Error Opening Connection to %s (%s)"), csComputerName, csIP);
+			csErrorString.Format(theApp.m_Language.GetText(_T("Error Opening Connection to %s (%s)")), csComputerName, csIP);
 			break;
 		}
 
@@ -345,7 +345,7 @@ HGLOBAL CClient::RequestCopiedFiles(CClipFormat &HDropFormat, CString csIP, CStr
 
 		if(SendClipFormat(&HDropFormat) == FALSE)
 		{
-			csErrorString = _T("Error sending data request.");
+			csErrorString = theApp.m_Language.GetText(_T("Error sending data request."));
 			break;
 		}
 
@@ -371,10 +371,10 @@ HGLOBAL CClient::RequestCopiedFiles(CClipFormat &HDropFormat, CString csIP, CStr
 			}
 			else	
 			{
-				csErrorString = _T("Error receiving files.");
+				csErrorString = theApp.m_Language.GetText(_T("Error receiving files."));
 				if (lRet == MD5_MISMATCH)
 				{
-					csErrorString += _T(" MD5 Match Error.");
+					csErrorString += theApp.m_Language.GetText(_T(" MD5 Match Error."));
 				}
 			}
 		}

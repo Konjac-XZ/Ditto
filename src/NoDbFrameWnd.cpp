@@ -43,6 +43,7 @@ int CNoDbFrameWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	SetWindowText(_T("Ditto"));
 
 	m_trayIcon.Create(this, IDR_MENU_NO_DB, _T("Ditto"), CTrayNotifyIcon::LoadIcon(IDI_MAINFRAME_NO_DB), WM_TRAYNOTIFY, 0, 1);
+	theApp.m_Language.UpdateMenu(&m_trayIcon.GetMenu());
 	m_trayIcon.SetDefaultMenuItem(ID_FIRST_OPTIONS, FALSE);
 	m_trayIcon.MinimiseToTray(this);
 

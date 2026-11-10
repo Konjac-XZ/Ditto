@@ -49,6 +49,7 @@ END_MESSAGE_MAP()
 BOOL CFriendDetails::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 	
 	UpdateData(FALSE);
 

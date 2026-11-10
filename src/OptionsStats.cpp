@@ -77,6 +77,7 @@ END_MESSAGE_MAP()
 BOOL COptionsStats::OnInitDialog() 
 {
 	CPropertyPage::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
 	COleDateTime time((time_t) CGetSetOptions::GetTotalDate());
 	m_eAllDate = time.Format();
@@ -95,7 +96,7 @@ BOOL COptionsStats::OnInitDialog()
 
 	COleDateTimeSpan span = COleDateTime::GetCurrentTime() - theApp.m_oldtStartUp;
 	CString csSpan;
-	csSpan.Format(_T("  -  %d.%d.%d (D.H.M)"), (long)span.GetTotalDays(), span.GetHours(), span.GetMinutes());
+	csSpan.Format(theApp.m_Language.GetText(_T("  -  %d.%d.%d (D.H.M)")), (long)span.GetTotalDays(), span.GetHours(), span.GetMinutes());
 	m_eLastStarted += csSpan;
 
 	try

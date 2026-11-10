@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "CP_Main.h"
 #include "HotKeys.h"
 #include "Options.h"
 #include "Misc.h"
@@ -446,7 +447,7 @@ void CHotKeys::RegisterAll(bool bMsgOnError)
 		pHotKey = ElementAt(i);
 		if(!pHotKey->Register() && pHotKey->m_Key > 0)
 		{
-			str =  "Error Registering ";
+			str =  theApp.m_Language.GetText(_T("Error Registering "));
 			str += pHotKey->GetName();
 			Log(str);
 			if(bMsgOnError)
@@ -465,7 +466,7 @@ void CHotKeys::UnregisterAll(bool bMsgOnError, bool bOnShowDitto)
 		pHotKey = ElementAt(i);
 		if(!pHotKey->Unregister(bOnShowDitto))
 		{
-			str = "Error Unregistering ";
+			str = theApp.m_Language.GetText(_T("Error Unregistering "));
 			str += pHotKey->GetName();
 			Log(str);
 			if(bMsgOnError)

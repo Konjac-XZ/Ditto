@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "CP_Main.h"
 #include "ChaiScriptOnCopy.h"
 #include "..\Shared\TextConvert.h"
 
@@ -88,11 +89,11 @@ bool ChaiScriptOnCopy::ProcessScript(CDittoChaiScript &clipData, std::string scr
 	{
 		TCHAR szCause[255];
 		ex->GetErrorMessage(szCause, 255);
-		m_lastError.Format(_T("ProcessScript exception: %s"), szCause);
+		m_lastError.Format(theApp.m_Language.GetText(_T("ProcessScript exception: %s")), szCause);
 	}
 	catch (...)
 	{
-		m_lastError.Format(_T("ProcessScript exception"));
+		m_lastError.Format(theApp.m_Language.GetText(_T("ProcessScript exception")));
 	}
 
 	return continueCopy;

@@ -1986,7 +1986,7 @@ bool CClip::AddFileDataToData(CString &errorMessage)
 	INT_PTR size = m_Formats.GetSize();
 	if (size <= 0)
 	{
-		errorMessage = _T("No CF_HDROP formats to convert");
+		errorMessage = theApp.m_Language.GetText(_T("No CF_HDROP formats to convert"));
 		return false;
 	}
 
@@ -2008,7 +2008,7 @@ bool CClip::AddFileDataToData(CString &errorMessage)
 
 	if (nCF_HDROPIndex < 0)
 	{
-		errorMessage = _T("No CF_HDROP formats to convert");
+		errorMessage = theApp.m_Language.GetText(_T("No CF_HDROP formats to convert"));
 		return false;
 	}
 	else if (dittoDataIndex >= 0)
@@ -2036,7 +2036,7 @@ bool CClip::AddFileDataToData(CString &errorMessage)
 		{
 			TCHAR szError[200];
 			ex.GetErrorMessage(szError, 200);
-			errorMessage += StrF(_T("Error opening file: %s, Error: %s\r\n"), filePath, szError);
+			errorMessage += StrF(theApp.m_Language.GetText(_T("Error opening file: %s, Error: %s\r\n")), filePath, szError);
 			continue;
 		}
 
@@ -2049,7 +2049,7 @@ bool CClip::AddFileDataToData(CString &errorMessage)
 			StrFormatByteSize(fileSize, szFileSize, MAX_FILE_SIZE_BUFFER);
 			StrFormatByteSize(maxSize, szMaxFileSize, MAX_FILE_SIZE_BUFFER);
 
-			errorMessage += StrF(_T("File is to large: %s, Size: %s, Max Size: %s\r\n"), filePath, szFileSize, szMaxFileSize);
+			errorMessage += StrF(theApp.m_Language.GetText(_T("File is to large: %s, Size: %s, Max Size: %s\r\n")), filePath, szFileSize, szMaxFileSize);
 			continue;
 		}
 
@@ -2099,12 +2099,12 @@ bool CClip::AddFileDataToData(CString &errorMessage)
 	{
 		if (this->AddToDataTable() == FALSE)
 		{
-			errorMessage += _T("Error saving data to database.");
+			errorMessage += theApp.m_Language.GetText(_T("Error saving data to database."));
 		}
 	}
 	else
 	{
-		errorMessage += _T("Error saving main table to database.");
+		errorMessage += theApp.m_Language.GetText(_T("Error saving main table to database."));
 	}
 
 	return addedFileData;

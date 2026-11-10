@@ -119,8 +119,9 @@ BOOL COptionsSheet::OnInitDialog()
 	SetIcon(b, TRUE);
 
 	BOOL bResult = CPropertySheet::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 
-	SetWindowText(_T("Options"));
+	SetWindowText(theApp.m_Language.GetText(_T("Options")));
 
 	theApp.m_Language.UpdateOptionsSheet(this);
 

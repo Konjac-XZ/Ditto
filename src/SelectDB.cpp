@@ -45,6 +45,7 @@ END_MESSAGE_MAP()
 BOOL CSelectDB::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	theApp.m_Language.UpdateDialog(this);
 	
 	m_ePath.SetWindowText(CGetSetOptions::GetDBPath(FALSE));
 	
@@ -77,12 +78,14 @@ void CSelectDB::OnSelect()
 	FileName.lStructSize = sizeof(FileName);
 
 	
-	FileName.lpstrTitle = _T("Open Database");
+	CString dialogTitle = theApp.m_Language.GetText(_T("Open Database"));
+	FileName.lpstrTitle = dialogTitle;
 	FileName.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT|OFN_PATHMUSTEXIST;
 	FileName.nMaxFile = 400;
 	FileName.lpstrFile = szFileName;
 	FileName.lpstrInitialDir = szDir;
-	FileName.lpstrFilter = _T("Database Files (.MDB)\0*.mdb");
+	CString dialogFilter = theApp.m_Language.GetFileFilter(theApp.m_Language.GetText(_T("Database Files (.MDB)")), _T("*.mdb"));
+	FileName.lpstrFilter = dialogFilter;
 	FileName.lpstrDefExt = _T("mdb");
 
 	if(GetOpenFileName(&FileName) == 0)
@@ -92,7 +95,7 @@ void CSelectDB::OnSelect()
 
 	if(ValidDB(csPath) == FALSE)
 	{
-		MessageBox(_T("Invalid Database"), _T("Ditto"), MB_OK);
+		MessageBox(theApp.m_Language.GetText(_T("Invalid Database")), _T("Ditto"), MB_OK);
 		m_ePath.SetFocus();
 	}
 	else

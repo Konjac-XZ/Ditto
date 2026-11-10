@@ -401,7 +401,7 @@ BOOL CCP_MainApp::InitInstance()
 	if(m_Language.LoadLanguageFile(csFile) == false)
 	{
 		CString cs;
-		cs.Format(_T("Error loading language file - %s - \n\n%s"), csFile, m_Language.m_csLastError);
+		cs.Format(theApp.m_Language.GetText(_T("Error loading language file - %s - \n\n%s")), csFile, m_Language.m_csLastError);
 		Log(cs);
 
 		m_Language.LoadLanguageFile(_T("English.xml"));
@@ -990,12 +990,14 @@ bool CCP_MainApp::ImportClips(HWND hWnd)
 	STRCPY(szDir, csInitialDir);
 
 	FileName.lStructSize = sizeof(FileName);
-	FileName.lpstrTitle = _T("Import Clips");
+	CString dialogTitle = theApp.m_Language.GetText(_T("Import Clips"));
+	FileName.lpstrTitle = dialogTitle;
 	FileName.Flags = OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
 	FileName.nMaxFile = 400;
 	FileName.lpstrFile = szFileName;
 	FileName.lpstrInitialDir = szDir;
-	FileName.lpstrFilter = _T("Exported Ditto Clips (.dto)\0*.dto\0\0");
+	CString dialogFilter = theApp.m_Language.GetFileFilter(theApp.m_Language.GetText(_T("Exported Ditto Clips (.dto)")), _T("*.dto"));
+	FileName.lpstrFilter = dialogFilter;
 	FileName.lpstrDefExt = _T("dto");
 
 	if(GetOpenFileName(&FileName) == 0)
