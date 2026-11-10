@@ -64,10 +64,10 @@
 		<Item English_Text = "Never Auto Delete" ID = "32820">禁止自动删除</Item>
 		<Item English_Text = "Auto Delete" ID = "32821">自动删除</Item>
 		<Item English_Text = "Remove Hot Key" ID = "32822">移除热键</Item>
-		<Item English_Text = "Options..." ID = "32805">&O 选项...</Item>
-		<Item English_Text = "Help" ID = "32842">&H 帮助</Item>
+		<Item English_Text = "Options..." ID = "32805">&amp;O 选项...</Item>
+		<Item English_Text = "Help" ID = "32842">&amp;H 帮助</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "32775">断开剪贴板连接</Item>
-		<Item English_Text = "Exit Program" ID = "32806">&X 退出程序</Item>
+		<Item English_Text = "Exit Program" ID = "32806">&amp;X 退出程序</Item>
 
 		//New strings added in 3.6 6-9-06
 		<Item English_Text = "Prompt to Delete Clip" ID = "32852">删除剪贴项时提示</Item>	
@@ -121,7 +121,7 @@
 		<Item English_Text = "Wildcard Search" ID = "32903">通配符搜索</Item>	
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "32923">显示前十个复制热键的文本</Item>	
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "32924">显示已粘贴剪贴项标志</Item>	
-		<Item English_Text = "Global Hot Keys" ID = "32933">&G 全局热键</Item>	
+		<Item English_Text = "Global Hot Keys" ID = "32933">&amp;G 全局热键</Item>
 		<Item English_Text = "Delete Clip Data" ID = "32934">删除剪贴数据</Item>	
 		<Item English_Text = "Import Clip(s)" ID = "32935">导入剪贴项</Item>	
 		<Item English_Text = "New Clip" ID = "32937">新建剪贴项</Item>	
@@ -446,6 +446,169 @@
 		<Item English_Text = "At Cursor" ID = "AtCursor">鼠标指针的位置</Item>
 		<Item English_Text = "At Previous Position" ID = "AtPreviousPosition">上次弹出的位置</Item>
 
+		<!-- Advanced options: keys use persistent setting IDs, not translated labels. -->
+		<Item English_Text = "Activate window delay (100ms default)" ID = "AdvancedSetting71">激活目标窗口的延迟（毫秒，默认：100）</Item>
+		<Item English_Text = "Add file drop when dragging clips" ID = "AdvancedSetting77">拖动剪贴项时添加文件拖放格式</Item>
+		<Item English_Text = "Allow duplicates" ID = "AdvancedSetting27">允许重复的剪贴项</Item>
+		<Item English_Text = "Allow back to back duplicates (if allowing duplicates)" ID = "AdvancedSetting81">允许连续保存相同内容（需允许重复剪贴项）</Item>
+		<Item English_Text = "Always show scroll bar" ID = "AdvancedSetting20">始终显示滚动条</Item>
+		<Item English_Text = "Use modern scroll bar" ID = "AdvancedSetting110">使用现代样式滚动条</Item>
+		<Item English_Text = "Append Computer Name and IP when receiving clips" ID = "AdvancedSetting102">接收剪贴项时在描述中附加计算机名和 IP 地址</Item>
+		<Item English_Text = "Amount of text to save for description" ID = "AdvancedSetting1">用于描述的文本长度</Item>
+		<Item English_Text = "Center window below cursor or caret" ID = "AdvancedSetting97">在鼠标指针或插入符下方居中显示窗口</Item>
+		<Item English_Text = "Copy and save clipboard delay (ms)" ID = "AdvancedSetting78">复制并保存剪贴板的延迟（毫秒）</Item>
+		<Item English_Text = "Clip edit save delay after load" ID = "AdvancedSetting105">载入剪贴项后开始检测编辑保存的延迟（秒）</Item>
+		<Item English_Text = "Clip edit save delay after Save" ID = "AdvancedSetting106">保存剪贴项后再次检测编辑保存的延迟（秒）</Item>
+		<Item English_Text = "Clipboard restore delay after copy buffer sent paste (ms, default: 750)" ID = "AdvancedSetting92">复制缓冲区粘贴后恢复剪贴板的延迟（毫秒，默认：750）</Item>
+		<Item English_Text = "Default paste string" ID = "AdvancedSetting64">默认粘贴按键序列</Item>
+		<Item English_Text = "Default copy string" ID = "AdvancedSetting65">默认复制按键序列</Item>
+		<Item English_Text = "Default cut string" ID = "AdvancedSetting66">默认剪切按键序列</Item>
+		<Item English_Text = "Diff application path" ID = "AdvancedSetting24">比较工具程序路径</Item>
+		<Item English_Text = "Diff save compare files as utf8" ID = "AdvancedSetting103">比较文件使用 UTF-8 编码</Item>
+		<Item English_Text = "Disable friends" ID = "AdvancedSetting87">禁用好友功能</Item>
+		<Item English_Text = "Display icon in system tray" ID = "AdvancedSetting2">在系统托盘显示图标</Item>
+		<Item English_Text = "Do not hide Ditto window on deactivate" ID = "AdvancedSetting108">失去焦点时不隐藏 Ditto 窗口</Item>
+		<Item English_Text = "Double shortcut keystroke timeout)" ID = "AdvancedSetting72">双击快捷键的超时时间（毫秒）</Item>
+		<Item English_Text = "Draw swatch for hex, RGB, and HSL colors" ID = "AdvancedSetting96">为十六进制、RGB 和 HSL 颜色显示色块</Item>
+		<Item English_Text = "Draw RTF text in list (for RTF types) (could increase memory usage an display speed)" ID = "AdvancedSetting15">在列表中显示 RTF 富文本（可能增加内存占用并影响显示速度）</Item>
+		<Item English_Text = "Editor default font size" ID = "AdvancedSetting79">编辑器默认字号</Item>
+		<Item English_Text = "Enforce clipboard ignore formats" ID = "AdvancedSetting111">遵守应用程序的剪贴板忽略标记</Item>
+		<Item English_Text = "Elevated privileges to paste into elevated apps" ID = "AdvancedSetting21">使用管理员权限向以管理员身份运行的程序粘贴</Item>
+		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "AdvancedSetting8">确保 Ditto 始终连接到剪贴板</Item>
+		<Item English_Text = "Ensure entire window is visible" ID = "AdvancedSetting17">确保整个窗口位于可见区域</Item>
+		<Item English_Text = "Fast thumbnails (True = fast / low quality (default). False = slow / high quality)" ID = "AdvancedSetting91">快速缩略图（是：快速、低画质，默认；否：较慢、高画质）</Item>
+		<Item English_Text = "Find as you type" ID = "AdvancedSetting16">输入时即时搜索</Item>
+		<Item English_Text = "First ten hot keys start index" ID = "AdvancedSetting74">前十项快捷键的起始编号</Item>
+		<Item English_Text = "First ten hot keys font size" ID = "AdvancedSetting75">前十项快捷键的字号</Item>
+		<Item English_Text = "Hide Ditto on hot key if Ditto is visible" ID = "AdvancedSetting4">Ditto 已显示时按呼出快捷键隐藏窗口</Item>
+		<Item English_Text = "Ignore copies faster than (ms) (default: 500)" ID = "AdvancedSetting88">忽略间隔短于此值的复制（毫秒，默认：500）</Item>
+		<Item English_Text = "Ignore CF_DIB when a clip is detected as text content" ID = "AdvancedSetting94">内容被识别为文本时忽略 CF_DIB 格式的程序</Item>
+		<Item English_Text = "Image editor path (empty for system mapping)" ID = "AdvancedSetting104">图像编辑器路径（留空使用系统关联程序）</Item>
+		<Item English_Text = "Maximum clip size in bytes (0 for no limit)" ID = "AdvancedSetting6">剪贴项最大大小（字节，0 表示不限制）</Item>
+		<Item English_Text = "Maintain search view" ID = "AdvancedSetting82">保留搜索结果视图</Item>
+		<Item English_Text = "Move selection on open hot key" ID = "AdvancedSetting80">窗口已打开时按呼出快捷键移动选择</Item>
+		<Item English_Text = "Multi-paste clip separator ([LF] = line feed)" ID = "AdvancedSetting7">多项粘贴的分隔符（[LF] 表示换行）</Item>
+		<Item English_Text = "Multi-paste in reverse order" ID = "AdvancedSetting63">多项粘贴时反转顺序</Item>
+		<Item English_Text = "Network send receive port (default: 23443)" ID = "AdvancedSetting83">网络收发端口（默认：23443）</Item>
+		<Item English_Text = "Network server bind IP (default: *)" ID = "AdvancedSetting86">网络服务绑定的 IP 地址（默认：*）</Item>
+		<Item English_Text = "Open to group same as active exe" ID = "AdvancedSetting76">打开与当前活动程序同名的分组</Item>
+		<Item English_Text = "QRCode Url" ID = "AdvancedSetting101">二维码服务网址</Item>
+		<Item English_Text = "On copy play the sound" ID = "AdvancedSetting9">复制时播放的声音</Item>
+		<Item English_Text = "Text editor path (empty for system mapping)" ID = "AdvancedSetting98">文本编辑器路径（留空使用系统关联程序）</Item>
+		<Item English_Text = "Paste clip in active window after selection" ID = "AdvancedSetting5">选择剪贴项后粘贴到活动窗口</Item>
+		<Item English_Text = "Prompt when deleting clips" ID = "AdvancedSetting19">删除剪贴项前询问</Item>
+		<Item English_Text = "Revert to top level group on close" ID = "AdvancedSetting67">关闭窗口时返回顶层分组</Item>
+		<Item English_Text = "Refresh view after paste" ID = "AdvancedSetting89">粘贴后刷新列表</Item>
+		<Item English_Text = "Regex case insensitive search" ID = "AdvancedSetting95">正则表达式搜索忽略大小写</Item>
+		<Item English_Text = "RTF editor path" ID = "AdvancedSetting99">RTF 编辑器路径</Item>
+		<Item English_Text = "Save clipboard delay (ms, default: 100)" ID = "AdvancedSetting61">保存剪贴板内容的延迟（毫秒，默认：100）</Item>
+		<Item English_Text = "Save multi-pastes" ID = "AdvancedSetting3">将多项粘贴的合并结果保存为新剪贴项</Item>
+		<Item English_Text = "Selected index" ID = "AdvancedSetting60">默认选中项的序号</Item>
+		<Item English_Text = "Send keys delay (ms)" ID = "AdvancedSetting73">发送按键的延迟（毫秒）</Item>
+		<Item English_Text = "Show clips that are in groups in main list" ID = "AdvancedSetting18">在主列表显示分组内的剪贴项</Item>
+		<Item English_Text = "Show leading whitespace" ID = "AdvancedSetting11">显示文本开头的空白字符</Item>
+		<Item English_Text = "Show in taskbar" ID = "AdvancedSetting22">在任务栏显示窗口</Item>
+		<Item English_Text = "Hide taskbar icon when Ditto window closes" ID = "AdvancedSetting109">Ditto 窗口关闭时隐藏任务栏图标</Item>
+		<Item English_Text = "Show indicator a clip has been pasted" ID = "AdvancedSetting23">标记已粘贴过的剪贴项</Item>
+		<Item English_Text = "Show message that we received a manual sent clip" ID = "AdvancedSetting62">收到手动发送的剪贴项时显示提示</Item>
+		<Item English_Text = "Show startup tooltip message" ID = "AdvancedSetting58">启动时显示托盘提示</Item>
+		<Item English_Text = "Show text for first ten copy hot keys" ID = "AdvancedSetting10">显示前十项复制快捷键的文本</Item>
+		<Item English_Text = "Show thumbnails(for CF_DIB and PNG types) (could increase memory usage and display speed)" ID = "AdvancedSetting14">显示 CF_DIB 和 PNG 缩略图（可能增加内存占用并影响显示速度）</Item>
+		<Item English_Text = "Slugify Separator (default: -)" ID = "AdvancedSetting90">网址友好化的分隔符（默认：-）</Item>
+		<Item English_Text = "Support all types ignoring supported type list (default: false))" ID = "AdvancedSetting93">支持所有格式并忽略支持格式列表（默认：否）</Item>
+		<Item English_Text = "Text lines per clip" ID = "AdvancedSetting12">每个剪贴项显示的文本行数</Item>
+		<Item English_Text = "Tooltip display time(ms) max of 32000 (-1 default (5 seconds), 0 to turn off)" ID = "AdvancedSetting59">说明提示的显示时间（毫秒，最大 32000；-1 为默认 5 秒，0 为禁用）</Item>
+		<Item English_Text = "Tooltip maximum display lines" ID = "AdvancedSetting69">说明提示的最大行数</Item>
+		<Item English_Text = "Tooltip display characters" ID = "AdvancedSetting70">说明提示的最大字符数</Item>
+		<Item English_Text = "Transparency enabled" ID = "AdvancedSetting13">启用透明效果</Item>
+		<Item English_Text = "Transparency percentage" ID = "AdvancedSetting25">透明度百分比</Item>
+		<Item English_Text = "Update description on clip edit" ID = "AdvancedSetting100">编辑剪贴项后更新描述</Item>
+		<Item English_Text = "Update clip order on paste" ID = "AdvancedSetting26">粘贴时更新剪贴项顺序</Item>
+		<Item English_Text = "Update clip Order on ctrl-c" ID = "AdvancedSetting68">按 Ctrl+C 复制时更新剪贴项顺序</Item>
+		<Item English_Text = "Web Search Url" ID = "AdvancedSetting107">网页搜索网址</Item>
+		<Item English_Text = "Write debug to file" ID = "AdvancedSetting84">将调试信息写入文件</Item>
+		<Item English_Text = "Write debug to OutputDebugString" ID = "AdvancedSetting85">通过 OutputDebugString 输出调试信息</Item>
+		<Item English_Text = "1 Regex" ID = "AdvancedSetting28">1 正则表达式</Item>
+		<Item English_Text = "1 Process Name" ID = "AdvancedSetting43">1 进程名称</Item>
+		<Item English_Text = "2 Regex" ID = "AdvancedSetting29">2 正则表达式</Item>
+		<Item English_Text = "2 Process Name" ID = "AdvancedSetting44">2 进程名称</Item>
+		<Item English_Text = "3 Regex" ID = "AdvancedSetting30">3 正则表达式</Item>
+		<Item English_Text = "3 Process Name" ID = "AdvancedSetting45">3 进程名称</Item>
+		<Item English_Text = "4 Regex" ID = "AdvancedSetting31">4 正则表达式</Item>
+		<Item English_Text = "4 Process Name" ID = "AdvancedSetting46">4 进程名称</Item>
+		<Item English_Text = "5 Regex" ID = "AdvancedSetting32">5 正则表达式</Item>
+		<Item English_Text = "5 Process Name" ID = "AdvancedSetting47">5 进程名称</Item>
+		<Item English_Text = "6 Regex" ID = "AdvancedSetting33">6 正则表达式</Item>
+		<Item English_Text = "6 Process Name" ID = "AdvancedSetting48">6 进程名称</Item>
+		<Item English_Text = "7 Regex" ID = "AdvancedSetting34">7 正则表达式</Item>
+		<Item English_Text = "7 Process Name" ID = "AdvancedSetting49">7 进程名称</Item>
+		<Item English_Text = "8 Regex" ID = "AdvancedSetting35">8 正则表达式</Item>
+		<Item English_Text = "8 Process Name" ID = "AdvancedSetting50">8 进程名称</Item>
+		<Item English_Text = "9 Regex" ID = "AdvancedSetting36">9 正则表达式</Item>
+		<Item English_Text = "9 Process Name" ID = "AdvancedSetting51">9 进程名称</Item>
+		<Item English_Text = "10 Regex" ID = "AdvancedSetting37">10 正则表达式</Item>
+		<Item English_Text = "10 Process Name" ID = "AdvancedSetting52">10 进程名称</Item>
+		<Item English_Text = "11 Regex" ID = "AdvancedSetting38">11 正则表达式</Item>
+		<Item English_Text = "11 Process Name" ID = "AdvancedSetting53">11 进程名称</Item>
+		<Item English_Text = "12 Regex" ID = "AdvancedSetting39">12 正则表达式</Item>
+		<Item English_Text = "12 Process Name" ID = "AdvancedSetting54">12 进程名称</Item>
+		<Item English_Text = "13 Regex" ID = "AdvancedSetting40">13 正则表达式</Item>
+		<Item English_Text = "13 Process Name" ID = "AdvancedSetting55">13 进程名称</Item>
+		<Item English_Text = "14 Regex" ID = "AdvancedSetting41">14 正则表达式</Item>
+		<Item English_Text = "14 Process Name" ID = "AdvancedSetting56">14 进程名称</Item>
+		<Item English_Text = "15 Regex" ID = "AdvancedSetting42">15 正则表达式</Item>
+		<Item English_Text = "15 Process Name" ID = "AdvancedSetting57">15 进程名称</Item>
+		<Item English_Text = "Ditto" ID = "AdvancedGroupDitto">常规设置</Item>
+		<Item English_Text = "Exclude clips by Regular Expressions" ID = "AdvancedGroupRegex">按正则表达式排除剪贴项</Item>
+		<Item English_Text = "Property" ID = "AdvancedPropertyColumn">设置项</Item>
+		<Item English_Text = "Value" ID = "AdvancedValueColumn">值</Item>
+		<Item English_Text = "Advanced Options" ID = "AdvancedOptionsTitle">高级设置</Item>
+		<Item English_Text = "OK" ID = "AdvancedOK">确定</Item>
+		<Item English_Text = "Cancel" ID = "AdvancedCancel">取消</Item>
+		<Item English_Text = "Compact and Repair Database" ID = "AdvancedCompactRepair">压缩和修复数据库</Item>
+		<Item English_Text = "On Copy Scripts" ID = "AdvancedCopyScriptsButton">复制时执行的脚本</Item>
+		<Item English_Text = "On Paste Scripts" ID = "AdvancedPasteScriptsButton">粘贴时执行的脚本</Item>
+		<Item English_Text = "Reset Clip Order" ID = "AdvancedResetClipOrder">重置剪贴项排序值</Item>
+		<Item English_Text = "&gt;" ID = "AdvancedNextMatch">下一项</Item>
+		<Item English_Text = "True" ID = "AdvancedTrue">是</Item>
+		<Item English_Text = "False" ID = "AdvancedFalse">否</Item>
+		<Item English_Text = "Copy Scripts" ID = "AdvancedCopyScriptsTitle">复制脚本</Item>
+		<Item English_Text = "Paste Scripts" ID = "AdvancedPasteScriptsTitle">粘贴脚本</Item>
+		<Item English_Text = "Select group to reset clip order" ID = "AdvancedResetGroupTitle">选择要重置剪贴项排序值的分组</Item>
+		<Item English_Text = "Diff Applications(*.exe)|*.exe||" ID = "AdvancedDiffFilter">比较工具程序 (*.exe)|*.exe||</Item>
+		<Item English_Text = "Applications(*.exe)|*.exe||" ID = "AdvancedApplicationFilter">应用程序 (*.exe)|*.exe||</Item>
+		<Item English_Text = "Sounds(*.wav)|*.wav||" ID = "AdvancedSoundFilter">声音文件 (*.wav)|*.wav||</Item>
+		<Item English_Text = 'Case insensitive. Recommended option is "excel.exe; onenote.exe; powerpnt.exe" ' ID = "AdvancedDescription94">不区分大小写。建议填写：excel.exe; onenote.exe; powerpnt.exe</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription28">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription43">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription29">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription44">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription30">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription45">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription31">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription46">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription32">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription47">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription33">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription48">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription34">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription49">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription35">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription50">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription36">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription51">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription37">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription52">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription38">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription53">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription39">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription54">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription40">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription55">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription41">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription56">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription42">复制的文本匹配此正则表达式时，不将其保存到 Ditto。</Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription57">仅当执行复制的进程匹配此名称时，才应用对应的正则表达式。留空或填写 * 表示所有进程；多个名称用分号 ; 分隔。</Item>
 	</Ditto_String_Table>
 	<Ditto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">确定</Item>

@@ -446,6 +446,169 @@
 		<Item English_Text = "At Cursor" ID = "AtCursor"></Item>
 		<Item English_Text = "At Previous Position" ID = "AtPreviousPosition"></Item>
 		
+		<!-- Advanced options: keys use persistent setting IDs, not translated labels. -->
+		<Item English_Text = "Activate window delay (100ms default)" ID = "AdvancedSetting71"></Item>
+		<Item English_Text = "Add file drop when dragging clips" ID = "AdvancedSetting77"></Item>
+		<Item English_Text = "Allow duplicates" ID = "AdvancedSetting27"></Item>
+		<Item English_Text = "Allow back to back duplicates (if allowing duplicates)" ID = "AdvancedSetting81"></Item>
+		<Item English_Text = "Always show scroll bar" ID = "AdvancedSetting20"></Item>
+		<Item English_Text = "Use modern scroll bar" ID = "AdvancedSetting110"></Item>
+		<Item English_Text = "Append Computer Name and IP when receiving clips" ID = "AdvancedSetting102"></Item>
+		<Item English_Text = "Amount of text to save for description" ID = "AdvancedSetting1"></Item>
+		<Item English_Text = "Center window below cursor or caret" ID = "AdvancedSetting97"></Item>
+		<Item English_Text = "Copy and save clipboard delay (ms)" ID = "AdvancedSetting78"></Item>
+		<Item English_Text = "Clip edit save delay after load" ID = "AdvancedSetting105"></Item>
+		<Item English_Text = "Clip edit save delay after Save" ID = "AdvancedSetting106"></Item>
+		<Item English_Text = "Clipboard restore delay after copy buffer sent paste (ms, default: 750)" ID = "AdvancedSetting92"></Item>
+		<Item English_Text = "Default paste string" ID = "AdvancedSetting64"></Item>
+		<Item English_Text = "Default copy string" ID = "AdvancedSetting65"></Item>
+		<Item English_Text = "Default cut string" ID = "AdvancedSetting66"></Item>
+		<Item English_Text = "Diff application path" ID = "AdvancedSetting24"></Item>
+		<Item English_Text = "Diff save compare files as utf8" ID = "AdvancedSetting103"></Item>
+		<Item English_Text = "Disable friends" ID = "AdvancedSetting87"></Item>
+		<Item English_Text = "Display icon in system tray" ID = "AdvancedSetting2"></Item>
+		<Item English_Text = "Do not hide Ditto window on deactivate" ID = "AdvancedSetting108"></Item>
+		<Item English_Text = "Double shortcut keystroke timeout)" ID = "AdvancedSetting72"></Item>
+		<Item English_Text = "Draw swatch for hex, RGB, and HSL colors" ID = "AdvancedSetting96"></Item>
+		<Item English_Text = "Draw RTF text in list (for RTF types) (could increase memory usage an display speed)" ID = "AdvancedSetting15"></Item>
+		<Item English_Text = "Editor default font size" ID = "AdvancedSetting79"></Item>
+		<Item English_Text = "Enforce clipboard ignore formats" ID = "AdvancedSetting111"></Item>
+		<Item English_Text = "Elevated privileges to paste into elevated apps" ID = "AdvancedSetting21"></Item>
+		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "AdvancedSetting8"></Item>
+		<Item English_Text = "Ensure entire window is visible" ID = "AdvancedSetting17"></Item>
+		<Item English_Text = "Fast thumbnails (True = fast / low quality (default). False = slow / high quality)" ID = "AdvancedSetting91"></Item>
+		<Item English_Text = "Find as you type" ID = "AdvancedSetting16"></Item>
+		<Item English_Text = "First ten hot keys start index" ID = "AdvancedSetting74"></Item>
+		<Item English_Text = "First ten hot keys font size" ID = "AdvancedSetting75"></Item>
+		<Item English_Text = "Hide Ditto on hot key if Ditto is visible" ID = "AdvancedSetting4"></Item>
+		<Item English_Text = "Ignore copies faster than (ms) (default: 500)" ID = "AdvancedSetting88"></Item>
+		<Item English_Text = "Ignore CF_DIB when a clip is detected as text content" ID = "AdvancedSetting94"></Item>
+		<Item English_Text = "Image editor path (empty for system mapping)" ID = "AdvancedSetting104"></Item>
+		<Item English_Text = "Maximum clip size in bytes (0 for no limit)" ID = "AdvancedSetting6"></Item>
+		<Item English_Text = "Maintain search view" ID = "AdvancedSetting82"></Item>
+		<Item English_Text = "Move selection on open hot key" ID = "AdvancedSetting80"></Item>
+		<Item English_Text = "Multi-paste clip separator ([LF] = line feed)" ID = "AdvancedSetting7"></Item>
+		<Item English_Text = "Multi-paste in reverse order" ID = "AdvancedSetting63"></Item>
+		<Item English_Text = "Network send receive port (default: 23443)" ID = "AdvancedSetting83"></Item>
+		<Item English_Text = "Network server bind IP (default: *)" ID = "AdvancedSetting86"></Item>
+		<Item English_Text = "Open to group same as active exe" ID = "AdvancedSetting76"></Item>
+		<Item English_Text = "QRCode Url" ID = "AdvancedSetting101"></Item>
+		<Item English_Text = "On copy play the sound" ID = "AdvancedSetting9"></Item>
+		<Item English_Text = "Text editor path (empty for system mapping)" ID = "AdvancedSetting98"></Item>
+		<Item English_Text = "Paste clip in active window after selection" ID = "AdvancedSetting5"></Item>
+		<Item English_Text = "Prompt when deleting clips" ID = "AdvancedSetting19"></Item>
+		<Item English_Text = "Revert to top level group on close" ID = "AdvancedSetting67"></Item>
+		<Item English_Text = "Refresh view after paste" ID = "AdvancedSetting89"></Item>
+		<Item English_Text = "Regex case insensitive search" ID = "AdvancedSetting95"></Item>
+		<Item English_Text = "RTF editor path" ID = "AdvancedSetting99"></Item>
+		<Item English_Text = "Save clipboard delay (ms, default: 100)" ID = "AdvancedSetting61"></Item>
+		<Item English_Text = "Save multi-pastes" ID = "AdvancedSetting3"></Item>
+		<Item English_Text = "Selected index" ID = "AdvancedSetting60"></Item>
+		<Item English_Text = "Send keys delay (ms)" ID = "AdvancedSetting73"></Item>
+		<Item English_Text = "Show clips that are in groups in main list" ID = "AdvancedSetting18"></Item>
+		<Item English_Text = "Show leading whitespace" ID = "AdvancedSetting11"></Item>
+		<Item English_Text = "Show in taskbar" ID = "AdvancedSetting22"></Item>
+		<Item English_Text = "Hide taskbar icon when Ditto window closes" ID = "AdvancedSetting109"></Item>
+		<Item English_Text = "Show indicator a clip has been pasted" ID = "AdvancedSetting23"></Item>
+		<Item English_Text = "Show message that we received a manual sent clip" ID = "AdvancedSetting62"></Item>
+		<Item English_Text = "Show startup tooltip message" ID = "AdvancedSetting58"></Item>
+		<Item English_Text = "Show text for first ten copy hot keys" ID = "AdvancedSetting10"></Item>
+		<Item English_Text = "Show thumbnails(for CF_DIB and PNG types) (could increase memory usage and display speed)" ID = "AdvancedSetting14"></Item>
+		<Item English_Text = "Slugify Separator (default: -)" ID = "AdvancedSetting90"></Item>
+		<Item English_Text = "Support all types ignoring supported type list (default: false))" ID = "AdvancedSetting93"></Item>
+		<Item English_Text = "Text lines per clip" ID = "AdvancedSetting12"></Item>
+		<Item English_Text = "Tooltip display time(ms) max of 32000 (-1 default (5 seconds), 0 to turn off)" ID = "AdvancedSetting59"></Item>
+		<Item English_Text = "Tooltip maximum display lines" ID = "AdvancedSetting69"></Item>
+		<Item English_Text = "Tooltip display characters" ID = "AdvancedSetting70"></Item>
+		<Item English_Text = "Transparency enabled" ID = "AdvancedSetting13"></Item>
+		<Item English_Text = "Transparency percentage" ID = "AdvancedSetting25"></Item>
+		<Item English_Text = "Update description on clip edit" ID = "AdvancedSetting100"></Item>
+		<Item English_Text = "Update clip order on paste" ID = "AdvancedSetting26"></Item>
+		<Item English_Text = "Update clip Order on ctrl-c" ID = "AdvancedSetting68"></Item>
+		<Item English_Text = "Web Search Url" ID = "AdvancedSetting107"></Item>
+		<Item English_Text = "Write debug to file" ID = "AdvancedSetting84"></Item>
+		<Item English_Text = "Write debug to OutputDebugString" ID = "AdvancedSetting85"></Item>
+		<Item English_Text = "1 Regex" ID = "AdvancedSetting28"></Item>
+		<Item English_Text = "1 Process Name" ID = "AdvancedSetting43"></Item>
+		<Item English_Text = "2 Regex" ID = "AdvancedSetting29"></Item>
+		<Item English_Text = "2 Process Name" ID = "AdvancedSetting44"></Item>
+		<Item English_Text = "3 Regex" ID = "AdvancedSetting30"></Item>
+		<Item English_Text = "3 Process Name" ID = "AdvancedSetting45"></Item>
+		<Item English_Text = "4 Regex" ID = "AdvancedSetting31"></Item>
+		<Item English_Text = "4 Process Name" ID = "AdvancedSetting46"></Item>
+		<Item English_Text = "5 Regex" ID = "AdvancedSetting32"></Item>
+		<Item English_Text = "5 Process Name" ID = "AdvancedSetting47"></Item>
+		<Item English_Text = "6 Regex" ID = "AdvancedSetting33"></Item>
+		<Item English_Text = "6 Process Name" ID = "AdvancedSetting48"></Item>
+		<Item English_Text = "7 Regex" ID = "AdvancedSetting34"></Item>
+		<Item English_Text = "7 Process Name" ID = "AdvancedSetting49"></Item>
+		<Item English_Text = "8 Regex" ID = "AdvancedSetting35"></Item>
+		<Item English_Text = "8 Process Name" ID = "AdvancedSetting50"></Item>
+		<Item English_Text = "9 Regex" ID = "AdvancedSetting36"></Item>
+		<Item English_Text = "9 Process Name" ID = "AdvancedSetting51"></Item>
+		<Item English_Text = "10 Regex" ID = "AdvancedSetting37"></Item>
+		<Item English_Text = "10 Process Name" ID = "AdvancedSetting52"></Item>
+		<Item English_Text = "11 Regex" ID = "AdvancedSetting38"></Item>
+		<Item English_Text = "11 Process Name" ID = "AdvancedSetting53"></Item>
+		<Item English_Text = "12 Regex" ID = "AdvancedSetting39"></Item>
+		<Item English_Text = "12 Process Name" ID = "AdvancedSetting54"></Item>
+		<Item English_Text = "13 Regex" ID = "AdvancedSetting40"></Item>
+		<Item English_Text = "13 Process Name" ID = "AdvancedSetting55"></Item>
+		<Item English_Text = "14 Regex" ID = "AdvancedSetting41"></Item>
+		<Item English_Text = "14 Process Name" ID = "AdvancedSetting56"></Item>
+		<Item English_Text = "15 Regex" ID = "AdvancedSetting42"></Item>
+		<Item English_Text = "15 Process Name" ID = "AdvancedSetting57"></Item>
+		<Item English_Text = "Ditto" ID = "AdvancedGroupDitto"></Item>
+		<Item English_Text = "Exclude clips by Regular Expressions" ID = "AdvancedGroupRegex"></Item>
+		<Item English_Text = "Property" ID = "AdvancedPropertyColumn"></Item>
+		<Item English_Text = "Value" ID = "AdvancedValueColumn"></Item>
+		<Item English_Text = "Advanced Options" ID = "AdvancedOptionsTitle"></Item>
+		<Item English_Text = "OK" ID = "AdvancedOK"></Item>
+		<Item English_Text = "Cancel" ID = "AdvancedCancel"></Item>
+		<Item English_Text = "Compact and Repair Database" ID = "AdvancedCompactRepair"></Item>
+		<Item English_Text = "On Copy Scripts" ID = "AdvancedCopyScriptsButton"></Item>
+		<Item English_Text = "On Paste Scripts" ID = "AdvancedPasteScriptsButton"></Item>
+		<Item English_Text = "Reset Clip Order" ID = "AdvancedResetClipOrder"></Item>
+		<Item English_Text = "&gt;" ID = "AdvancedNextMatch"></Item>
+		<Item English_Text = "True" ID = "AdvancedTrue"></Item>
+		<Item English_Text = "False" ID = "AdvancedFalse"></Item>
+		<Item English_Text = "Copy Scripts" ID = "AdvancedCopyScriptsTitle"></Item>
+		<Item English_Text = "Paste Scripts" ID = "AdvancedPasteScriptsTitle"></Item>
+		<Item English_Text = "Select group to reset clip order" ID = "AdvancedResetGroupTitle"></Item>
+		<Item English_Text = "Diff Applications(*.exe)|*.exe||" ID = "AdvancedDiffFilter"></Item>
+		<Item English_Text = "Applications(*.exe)|*.exe||" ID = "AdvancedApplicationFilter"></Item>
+		<Item English_Text = "Sounds(*.wav)|*.wav||" ID = "AdvancedSoundFilter"></Item>
+		<Item English_Text = 'Case insensitive. Recommended option is "excel.exe; onenote.exe; powerpnt.exe" ' ID = "AdvancedDescription94"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription28"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription43"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription29"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription44"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription30"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription45"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription31"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription46"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription32"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription47"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription33"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription48"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription34"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription49"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription35"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription50"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription36"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription51"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription37"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription52"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription38"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription53"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription39"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription54"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription40"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription55"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription41"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription56"></Item>
+		<Item English_Text = "If copied text matches this regular expression then the clip will not be saved to Ditto" ID = "AdvancedDescription42"></Item>
+		<Item English_Text = "Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)" ID = "AdvancedDescription57"></Item>
 	</Ditto_String_Table>
 	<Ditto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1"></Item>
