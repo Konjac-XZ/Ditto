@@ -217,7 +217,8 @@ int __stdcall DrawHTML(
 	LPCTSTR lpString,   // address of string to draw
 	int     nCount,     // string length, in characters
 	LPRECT  lpRect,     // address of structure with formatting dimensions
-	UINT    uFormat     // text-drawing flags
+	UINT    uFormat,    // text-drawing flags
+	int     maxLines    // maximum preview lines
 )
 {
 	LPCTSTR Start;
@@ -277,6 +278,8 @@ int __stdcall DrawHTML(
 	 */
 	GetTextExtentPoint32(hdc, _T("Åy"), 2, &size);
 	LineHeight = size.cy;
+	if (LineHeight > 0 && maxLines >= 0 && maxLines <= MaxHeight / LineHeight)
+		MaxHeight = maxLines * LineHeight;
 
 	/* run through the string, word for word */
 	XPos = 0;
@@ -369,6 +372,8 @@ int __stdcall DrawHTML(
 				} /* if */
 			} /* if */
 			/* output text (unless DT_CALCRECT is set) */
+			if (Height + LineHeight > MaxHeight)
+				break;
 			if ((uFormat & DT_CALCRECT) == 0)
 			{
 				/* handle negative heights, too (suggestion of "Sims")  */
@@ -404,7 +409,7 @@ int __stdcall DrawHTML(
 			WhiteSpace = FALSE;
 		} /* if */
 
-		if ((Height + LineHeight) >= MaxHeight)
+		if (Height + LineHeight > MaxHeight)
 			break;
 
 		Start += TokenLength;

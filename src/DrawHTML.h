@@ -10,5 +10,6 @@ int __stdcall DrawHTML(
                        LPCTSTR lpString,   // address of string to draw
                        int     nCount,     // string length, in characters
                        LPRECT  lpRect,     // address of structure with formatting dimensions
-                       UINT    uFormat     // text-drawing flags
+                       UINT    uFormat,    // text-drawing flags
+                       int     maxLines    // maximum preview lines
                       );

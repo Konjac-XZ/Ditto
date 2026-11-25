@@ -9,6 +9,7 @@ CICU_String::CICU_String()
 	u_isUUppercase = NULL;
 	u_tolower = NULL;
 	u_toupper = NULL;
+	u_foldCase = NULL;
 	u_strToLower = NULL;
 	u_strToUpper = NULL;
 }
@@ -31,6 +32,7 @@ bool CICU_String::Load()
 		u_isUUppercase = (bool(__cdecl*)(wchar_t c))GetProcAddress(m_dllHandle, "u_isUUppercase");
 		u_tolower = (wchar_t(__cdecl*)(wchar_t c))GetProcAddress(m_dllHandle, "u_tolower");
 		u_toupper = (wchar_t(__cdecl*)(wchar_t c))GetProcAddress(m_dllHandle, "u_toupper");
+		u_foldCase = reinterpret_cast<decltype(u_foldCase)>(GetProcAddress(m_dllHandle, "u_foldCase"));
 		u_strToLower = (int(__cdecl*)(wchar_t* dest, int destCapacity, const wchar_t* src, int srcLength, const char* locale, int* pErrorCode))GetProcAddress(m_dllHandle, "u_strToLower");
 		u_strToUpper = (int(__cdecl*)(wchar_t* dest, int destCapacity, const wchar_t* src, int srcLength, const char* locale, int* pErrorCode))GetProcAddress(m_dllHandle, "u_strToUpper");
 
@@ -74,6 +76,39 @@ wchar_t CICU_String::ToUpperEx(wchar_t c)
 	}
 
 	return u_toupper(c);
+}
+
+CString CICU_String::FoldCaseForSearch(CString source)
+{
+	if (u_foldCase == nullptr)
+		return source.MakeLower();
+
+	const int length = source.GetLength();
+	wchar_t* text = source.GetBuffer();
+	// Keep each scalar at its original UTF-16 width so search offsets stay usable.
+	for (int i = 0; i < length; ++i)
+	{
+		const wchar_t first = text[i];
+		if (i + 1 < length && IS_SURROGATE_PAIR(first, text[i + 1]))
+		{
+			const int codePoint = 0x10000 + ((first - HIGH_SURROGATE_START) << 10) + (text[i + 1] - LOW_SURROGATE_START);
+			const int folded = u_foldCase(codePoint, 0) - 0x10000;
+			if (folded >= 0)
+			{
+				text[i] = static_cast<wchar_t>(HIGH_SURROGATE_START + (folded >> 10));
+				text[i + 1] = static_cast<wchar_t>(LOW_SURROGATE_START + (folded & 0x3FF));
+			}
+			++i;
+		}
+		else if (first < HIGH_SURROGATE_START || first > LOW_SURROGATE_END)
+		{
+			const int folded = u_foldCase(first, 0);
+			if (folded <= 0xFFFF)
+				text[i] = static_cast<wchar_t>(folded);
+		}
+	}
+	source.ReleaseBuffer(length);
+	return source;
 }
 
 CString CICU_String::ToLowerStringEx(CString source)

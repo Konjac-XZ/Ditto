@@ -1191,105 +1191,66 @@ __int64 FileSize(const TCHAR *fileName)
 	return buf.st_size;
 }
 
-int FindNoCaseAndInsert(CString& mainStr, CString& findStr, CString preInsert, CString postInsert, int linesPerRow)
+int FindNoCaseAndInsert(CString& mainStr, const CString& findStr, const CString& preInsert, const CString& postInsert, int linesPerRow)
 {
+	const int matchLength = findStr.GetLength();
+	if (matchLength == 0)
+		return 0;
+
 	int replaceCount = 0;
-
-	//Prevent infinite loop when user tries to replace nothing.
-	if (findStr != "")
+	int nextSearch = 0;
+	int firstMatch = 0;
+	const int markupLength = preInsert.GetLength() + postInsert.GetLength();
+	// Use the SQLite search's simple case fold and keep the original UTF-16 offsets.
+	const CString foldedText = theApp.m_icuString.FoldCaseForSearch(mainStr);
+	const CString foldedFind = theApp.m_icuString.FoldCaseForSearch(findStr);
+	while (replaceCount <= 100 && foldedText.GetLength() - nextSearch >= matchLength)
 	{
-		int oldLen = findStr.GetLength();
+		const int offset = foldedText.Find(foldedFind, nextSearch);
+		if (offset < 0)
+			break;
 
-		int foundPos = 0;
-		int startFindPos = 0;
-		int newPos = 0;
-		int insertedLength = 0;
+		const int match = offset + replaceCount * markupLength;
+		if (replaceCount == 0)
+			firstMatch = match;
+		mainStr.Insert(match, preInsert);
+		const int matchEnd = match + preInsert.GetLength() + matchLength;
+		mainStr.Insert(matchEnd, postInsert);
+		nextSearch = offset + matchLength;
+		++replaceCount;
+	}
+	if (replaceCount == 0)
+		return 0;
 
-		int firstFindPos = 0;
-
-		CString mainLow(theApp.m_icuString.ToLowerStringEx(mainStr));		
-		CString findLow(theApp.m_icuString.ToLowerStringEx(findStr));
-		findLow.MakeLower();
-		
-		int preLength = preInsert.GetLength();
-		int postLength = postInsert.GetLength();
-
-		int x = mainLow.Find(findLow, 0);
-		
-		while(TRUE)
-		{
-			foundPos = mainLow.Find(findLow, startFindPos);
-			if (foundPos < 0)
-				break;
-
-			if (replaceCount == 0)
-			{
-				firstFindPos = foundPos + preLength;
-			}
-
-			newPos = foundPos + insertedLength;
-
-			mainStr.Insert(newPos, preInsert);
-			mainStr.Insert(newPos + preLength + oldLen, postInsert);
-
-			startFindPos = foundPos + oldLen;
-
-			insertedLength += preLength + postLength;
-
-			replaceCount++;
-
-			//safety check, make sure we don't look forever
-			if (replaceCount > 100)
-				break;
-		}
-
-		startFindPos = 0;
-		int line = 0;
-		int prevLinePos = 0;
-		int prevPrevLinePos = 0;
-
-		while (TRUE)
-		{
-			foundPos = mainStr.Find(_T("\n"), startFindPos);
-			if (foundPos < 0)
-				break;
-
-			if (firstFindPos < foundPos)
-			{
-				if (line > linesPerRow - 1)
-				{
-					int lineStart = prevLinePos;
-					if (linesPerRow > 1)
-					{
-						lineStart = prevPrevLinePos;
-					}
-
-					mainStr = _T("... ") + mainStr.Mid(lineStart + 1);
-				}
-
-				break;
-			}			
-
-			startFindPos = foundPos + 1;
-			prevPrevLinePos = prevLinePos;
-			prevLinePos = foundPos;
-
-			line++;
-
-			//safety check, make sure we don't look forever
-			if (line > 1000)
-				break;
-		}
-
-		if(replaceCount > 0)
-		{
-			//use unprintable characters so it doesn't find copied html to convert
-			mainStr.Replace(_T("\r\n"), _T("\x01\x05\x02"));
-			int l = mainStr.Replace(_T("\r"), _T("\x01\x05\x02"));
-			int m = mainStr.Replace(_T("\n"), _T("\x01\x05\x02"));
-		}
+	const TCHAR* start = mainStr.GetString();
+	const TCHAR* lineStart = start;
+	const TCHAR* previousLineStart = start;
+	int line = 0;
+	// Count breaks before the match, including when the final line has no terminator.
+	const TCHAR* lineBreak = _tcspbrk(lineStart, _T("\r\n"));
+	while (lineBreak != nullptr && lineBreak < start + firstMatch)
+	{
+		previousLineStart = lineStart;
+		lineStart = SkipClipPreviewLineBreak(lineBreak);
+		++line;
+		lineBreak = _tcspbrk(lineStart, _T("\r\n"));
 	}
 
+	CString preview;
+	if (line >= linesPerRow)
+	{
+		start = linesPerRow > 1 ? previousLineStart : lineStart;
+		preview = _T("... ");
+	}
+	// Use private markup tokens so ordinary pasted HTML remains text.
+	while ((lineBreak = _tcspbrk(start, _T("\r\n"))) != nullptr)
+	{
+		preview.Append(start, static_cast<int>(lineBreak - start));
+		preview += _T("\x01\x05\x02");
+		start = SkipClipPreviewLineBreak(lineBreak);
+	}
+	preview += start;
+	mainStr = preview;
 	return replaceCount;
 }
 

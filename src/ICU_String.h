@@ -14,6 +14,7 @@ public:
 
 	CString ToLowerStringEx(CString source);
 	CString ToUpperStringEx(CString source);
+	CString FoldCaseForSearch(CString source);
 
 private:
 
@@ -22,6 +23,7 @@ private:
 	bool(__cdecl* u_isUUppercase)(wchar_t c);
 	wchar_t(__cdecl* u_tolower)(wchar_t c);
 	wchar_t(__cdecl* u_toupper)(wchar_t c);
+	int(__cdecl* u_foldCase)(int c, unsigned int options);
 
 	int(__cdecl* u_strToLower)(wchar_t* dest, int destCapacity, const wchar_t* src, int srcLength, const char* locale, int* pErrorCode);
 	int(__cdecl* u_strToUpper)(wchar_t* dest, int destCapacity, const wchar_t* src, int srcLength, const char* locale, int* pErrorCode);

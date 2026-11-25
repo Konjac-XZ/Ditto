@@ -427,6 +427,22 @@ void CQListCtrl::MeasureItem(LPMEASUREITEMSTRUCT lpMeasureItemStruct)
 	::ReleaseDC(NULL, hDC);
 }
 
+static int GetPreviewTextLength(const CString& text, int lines)
+{
+	const TCHAR* start = text.GetString();
+	const TCHAR* lineStart = start;
+	for (; lines > 0; --lines)
+	{
+		const TCHAR* lineEnd = _tcspbrk(lineStart, _T("\r\n"));
+		if (lineEnd == nullptr)
+			return text.GetLength();
+		if (lines == 1)
+			return static_cast<int>(lineEnd - start);
+		lineStart = SkipClipPreviewLineBreak(lineEnd);
+	}
+	return 0;
+}
+
 void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NMLVCUSTOMDRAW* pLVCD = reinterpret_cast<NMLVCUSTOMDRAW*>(pNMHDR);
@@ -595,11 +611,12 @@ void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 			if (m_searchText.GetLength() > 0 &&
 				FindNoCaseAndInsert(csText, m_searchText, StrF(_T("\x01\x04 color='#%02x%02x%02x'\x02"), GetRValue(highlightColor), GetGValue(highlightColor), GetBValue(highlightColor)), _T("\x01\x03\x04\x02"), m_linesPerRow) > 0)
 			{
-				DrawHTML(pDC->m_hDC, csText, csText.GetLength(), rcText, DT_VCENTER | DT_EXPANDTABS | DT_NOPREFIX);
+				DrawHTML(pDC->m_hDC, csText, csText.GetLength(), rcText, DT_EXPANDTABS | DT_NOPREFIX, m_linesPerRow);
 			}
 			else
 			{
-				pDC->DrawText(csText, rcText, DT_VCENTER | DT_EXPANDTABS | DT_NOPREFIX);
+				const int length = GetPreviewTextLength(csText, m_linesPerRow);
+				pDC->DrawText(csText.GetString(), length, rcText, DT_EDITCONTROL | DT_EXPANDTABS | DT_NOPREFIX);
 			}
 		}
 

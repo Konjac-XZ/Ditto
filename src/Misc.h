@@ -189,7 +189,14 @@ void DeleteFolderFiles(CString csDir, BOOL checkFileLastAccess, CTimeSpan lastAc
 
 __int64 FileSize(const TCHAR *fileName);
 
-int FindNoCaseAndInsert(CString& mainStr, CString& findStr, CString preInsert, CString postInsert, int linesPerRow);
+inline const TCHAR* SkipClipPreviewLineBreak(const TCHAR* lineBreak)
+{
+	// GDI treats CRLF and LFCR as single breaks, as well as unpaired CR or LF.
+	return lineBreak + ((lineBreak[0] != lineBreak[1] &&
+		(lineBreak[1] == _T('\r') || lineBreak[1] == _T('\n'))) ? 2 : 1);
+}
+
+int FindNoCaseAndInsert(CString& mainStr, const CString& findStr, const CString& preInsert, const CString& postInsert, int linesPerRow);
 
 void OnInitMenuPopupEx(CMenu *pPopupMenu, UINT nIndex, BOOL bSysMenu, CWnd *pWnd);
 
