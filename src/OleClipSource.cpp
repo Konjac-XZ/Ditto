@@ -67,8 +67,42 @@ BOOL COleClipSource::DoDelayRender()
 	if (m_pasteOptions.m_placeCF_HDROP_OnDrag &&
 		foundHDrop == false)
 	{
-		DelayRenderData(CF_HDROP);
-		m_convertToHDROPOnDelayRender = true;
+		const auto isPlainText = [](const CClipTypes& clipTypes)
+		{
+			bool hasText = false;
+			for (INT_PTR i = 0; i < clipTypes.GetSize(); ++i)
+			{
+				const CLIPFORMAT format = clipTypes[i];
+				if (format == CF_TEXT || format == CF_UNICODETEXT)
+				{
+					hasText = true;
+				}
+				else if (format != CF_LOCALE)
+				{
+					return false;
+				}
+			}
+			return hasText;
+		};
+
+		bool plainText = !m_pasteOptions.m_dragDropFilesOnly && isPlainText(types);
+		// For multiple clips, GetTypes may hide formats that the clips do not share.
+		if (plainText && m_ClipIDs.GetSize() > 1)
+		{
+			CClipTypes clipTypes;
+			for (INT_PTR i = 0; plainText && i < m_ClipIDs.GetSize(); ++i)
+			{
+			CClip::LoadTypes(m_ClipIDs.ElementAt(i), clipTypes);
+				plainText = isPlainText(clipTypes);
+			}
+		}
+
+		// Drop targets can prefer CF_HDROP even when text is also available.
+		if (!plainText)
+		{
+			DelayRenderData(CF_HDROP);
+			m_convertToHDROPOnDelayRender = true;
+		}
 	}
 
 	return count > 0;
