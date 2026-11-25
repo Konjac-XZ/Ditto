@@ -1002,7 +1002,7 @@ BOOL CQPasteWnd::ShowQPasteWindow(BOOL bFillList)
 
 	SetCurrentTransparency();
 
-	m_lstHeader.SetNumberOfLinesPerRow(CGetSetOptions::GetLinesPerRow(), false);
+	m_lstHeader.SetRowLayout(CGetSetOptions::GetLinesPerRow(), CGetSetOptions::GetClipItemSpacing(), false);
 	m_lstHeader.SetShowTextForFirstTenHotKeys(CGetSetOptions::GetShowTextForFirstTenHotKeys());
 	m_lstHeader.SetShowIfClipWasPasted(CGetSetOptions::GetShowIfClipWasPasted());
 
@@ -2141,7 +2141,7 @@ void CQPasteWnd::SetLinesPerRow(int lines, bool force, bool resetListCount)
 	}
 
 	CGetSetOptions::SetLinesPerRow(lines);
-	m_lstHeader.SetNumberOfLinesPerRow(lines, force);
+	m_lstHeader.SetRowLayout(lines, CGetSetOptions::GetClipItemSpacing(), force);
 
 	ATL::CCritSecLock csLock(m_CritSection.m_sect);
 
@@ -4553,7 +4553,7 @@ bool CQPasteWnd::DoExportToQRCode()
 						LOGFONT lf;
 						CGetSetOptions::GetFont(lf);
 
-						viewer->CreateEx(this, bitmapData, imageSize, clip.Description(), m_lstHeader.GetRowHeight(), lf);
+						viewer->CreateEx(this, bitmapData, imageSize, clip.Description(), m_lstHeader.GetContentRowHeight(), lf);
 						viewer->ShowWindow(SW_SHOW);
 
 						ret = true;
@@ -5601,7 +5601,8 @@ LRESULT CQPasteWnd::OnPostOptions(WPARAM wParam, LPARAM lParam)
 
 	m_lstHeader.SetShowTextForFirstTenHotKeys(CGetSetOptions::GetShowTextForFirstTenHotKeys());
 	m_lstHeader.SetShowIfClipWasPasted(CGetSetOptions::GetShowIfClipWasPasted());
-	m_lstHeader.SetNumberOfLinesPerRow(CGetSetOptions::GetLinesPerRow(), true);
+	m_lstHeader.SetRowLayout(CGetSetOptions::GetLinesPerRow(), CGetSetOptions::GetClipItemSpacing(), true);
+	OnUpdateScrollBar(CGetSetOptions::m_showScrollBar, 0);
 
 	SetCurrentTransparency();
 
@@ -5844,7 +5845,7 @@ void CQPasteWnd::GetDispInfo(NMHDR* pNMHDR, LRESULT* pResult)
 						format.m_counter = m_extraDataCounter++;
 						m_ExtraDataLoadItems.push_back(format);
 
-						m_extraDataThread.FireLoadExtraData(m_lstHeader.GetRowHeight());
+						m_extraDataThread.FireLoadExtraData(m_lstHeader.GetContentRowHeight());
 					}
 				}
 				else
@@ -5890,7 +5891,7 @@ void CQPasteWnd::GetDispInfo(NMHDR* pNMHDR, LRESULT* pResult)
 						format.m_counter = m_extraDataCounter++;
 						m_ExtraDataLoadItems.push_back(format);
 
-						m_extraDataThread.FireLoadExtraData(m_lstHeader.GetRowHeight());
+						m_extraDataThread.FireLoadExtraData(m_lstHeader.GetContentRowHeight());
 					}
 				}
 				else

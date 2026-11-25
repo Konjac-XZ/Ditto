@@ -473,6 +473,7 @@
 		<Item English_Text = "Draw RTF text in list (for RTF types) (could increase memory usage an display speed)" ID = "AdvancedSetting15"></Item>
 		<Item English_Text = "Editor default font size" ID = "AdvancedSetting79"></Item>
 		<Item English_Text = "Enforce clipboard ignore formats" ID = "AdvancedSetting111"></Item>
+		<Item English_Text = "Clip item spacing (px)" ID = "AdvancedSetting112"></Item>
 		<Item English_Text = "Elevated privileges to paste into elevated apps" ID = "AdvancedSetting21"></Item>
 		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "AdvancedSetting8"></Item>
 		<Item English_Text = "Ensure entire window is visible" ID = "AdvancedSetting17"></Item>

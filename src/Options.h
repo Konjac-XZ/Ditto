@@ -123,6 +123,9 @@ public:
 	static long m_nLinesPerRow;
 	static BOOL SetLinesPerRow(long lLines);
 	static long GetLinesPerRow();
+	static constexpr long MaxClipItemSpacing = 32;
+	static BOOL SetClipItemSpacing(long spacing);
+	static long GetClipItemSpacing();
 
 	static BOOL SetQuickPastePosition(long lPosition);
 	static long GetQuickPastePosition();

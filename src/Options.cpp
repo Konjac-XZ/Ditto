@@ -9,6 +9,7 @@
 #include "ActionEnums.h"
 #include "..\Shared\Tokenizer.h"
 #include <set>
+#include <algorithm>
 #include <Wincrypt.h>
 
 using namespace nsPath;
@@ -893,6 +894,16 @@ BOOL CGetSetOptions::SetLinesPerRow(long lLines)
 long CGetSetOptions::GetLinesPerRow()
 {
 	return GetProfileLong("LinesPerRow", 2);
+}
+
+BOOL CGetSetOptions::SetClipItemSpacing(long spacing)
+{
+	return SetProfileLong("ClipItemSpacing", std::clamp(spacing, 0L, MaxClipItemSpacing));
+}
+
+long CGetSetOptions::GetClipItemSpacing()
+{
+	return std::clamp(GetProfileLong("ClipItemSpacing", 8), 0L, MaxClipItemSpacing);
 }
 
 BOOL CGetSetOptions::GetRunOnStartUp()

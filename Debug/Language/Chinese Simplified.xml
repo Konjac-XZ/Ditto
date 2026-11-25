@@ -474,6 +474,7 @@
 		<Item English_Text = "Draw RTF text in list (for RTF types) (could increase memory usage an display speed)" ID = "AdvancedSetting15">在列表中显示 RTF 富文本（可能增加内存占用并影响显示速度）</Item>
 		<Item English_Text = "Editor default font size" ID = "AdvancedSetting79">编辑器默认字号</Item>
 		<Item English_Text = "Enforce clipboard ignore formats" ID = "AdvancedSetting111">遵守应用程序的剪贴板忽略标记</Item>
+		<Item English_Text = "Clip item spacing (px)" ID = "AdvancedSetting112">剪贴项间距（像素）</Item>
 		<Item English_Text = "Elevated privileges to paste into elevated apps" ID = "AdvancedSetting21">使用管理员权限向以管理员身份运行的程序粘贴</Item>
 		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "AdvancedSetting8">确保 Ditto 始终连接到剪贴板</Item>
 		<Item English_Text = "Ensure entire window is visible" ID = "AdvancedSetting17">确保整个窗口位于可见区域</Item>

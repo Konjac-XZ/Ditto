@@ -102,7 +102,7 @@ public:
 	// returns the position 1-10 if the index is in the FirstTen block else -1
 	int GetFirstTenNum( int index );
 
-	void SetNumberOfLinesPerRow(int nLines, bool force);
+	void SetRowLayout(int lines, int spacing, bool force);
 	void GetSelectionIndexes(ARRAY &arr);
 	void GetSelectionItemData(ARRAY &arr);
 	void RefreshVisibleRows();
@@ -153,6 +153,7 @@ public:
 	BOOL IsToolTipWindowFocus();
 
 	int GetRowHeight() { return m_rowHeight; }
+	int GetContentRowHeight() { return m_rowHeight - m_rowSpacingPixels; }
 
 	void SetSearchText(CString text);
 
@@ -195,6 +196,8 @@ protected:
 	CGdiImageDrawer m_shortCutImage;
 	CGdiImageDrawer m_stickyImage;
 	int m_rowHeight;
+	int m_rowSpacing = 0;
+	int m_rowSpacingPixels = 0;
 	CString m_searchText;
 	BOOL m_showIfClipWasPasted;
 	CAccels *m_pToolTipActions;

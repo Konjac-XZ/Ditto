@@ -163,6 +163,7 @@ END_MESSAGE_MAP()
 #define SETTING_HIDE_TASKBAR_ICON_ON_CLOSE 109
 #define SETTING_USE_MODERN_SCROLLBAR 110
 #define SETTING_ENFORCE_CLIPBOARD_IGNORE_FORMATS 111
+#define SETTING_CLIP_ITEM_SPACING 112
 
 BOOL CAdvGeneral::OnInitDialog()
 {
@@ -324,6 +325,9 @@ BOOL CAdvGeneral::OnInitDialog()
 	AddTrueFalse(pGroupTest, _T("Support all types ignoring supported type list (default: false))"), CGetSetOptions::GetSupportAllTypes(), SETTING_SUPPORT_ALL_TYPES);
 
 	pGroupTest->AddSubItem(new CMFCPropertyGridProperty(_T("Text lines per clip"), CGetSetOptions::GetLinesPerRow(), _T(""), SETTING_LINES_PER_ROW));
+	auto clipItemSpacing = new CMFCPropertyGridProperty(_T("Clip item spacing (px)"), CGetSetOptions::GetClipItemSpacing(), _T(""), SETTING_CLIP_ITEM_SPACING);
+	clipItemSpacing->EnableSpinControl(TRUE, 0, CGetSetOptions::MaxClipItemSpacing);
+	pGroupTest->AddSubItem(clipItemSpacing);
 
 	pGroupTest->AddSubItem(new CMFCPropertyGridProperty(_T("Tooltip display time(ms) max of 32000 (-1 default (5 seconds), 0 to turn off)"), CGetSetOptions::m_tooltipTimeout, _T(""), SETTING_TOOLTIP_TIMEOUT));
 	pGroupTest->AddSubItem(new CMFCPropertyGridProperty(_T("Tooltip maximum display lines"), (long)CGetSetOptions::GetMaxToolTipLines(), _T(""), SETTING_TOOLTIP_LINES));
@@ -542,6 +546,12 @@ void CAdvGeneral::OnBnClickedOk()
 				if (pNewValue->lVal != pOrigValue->lVal)
 				{
 					CGetSetOptions::SetLinesPerRow(pNewValue->lVal);
+				}
+				break;
+			case SETTING_CLIP_ITEM_SPACING:
+				if (pNewValue->lVal != pOrigValue->lVal)
+				{
+					CGetSetOptions::SetClipItemSpacing(pNewValue->lVal);
 				}
 				break;
 			case SETTING_ENABLE_TRANSPARENCY:

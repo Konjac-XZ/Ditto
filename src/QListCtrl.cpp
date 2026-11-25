@@ -393,16 +393,16 @@ BOOL CQListCtrl::SetFormattedText(int nRow, int nCol, LPCTSTR lpszFormat, ...)
 	return SetText(nRow, nCol, csText);
 }
 
-void CQListCtrl::SetNumberOfLinesPerRow(int nLines, bool force)
+void CQListCtrl::SetRowLayout(int lines, int spacing, bool force)
 {
-	if (m_linesPerRow != nLines ||
-		force)
+	if (m_linesPerRow != lines || m_rowSpacing != spacing || force)
 	{
-		m_linesPerRow = nLines;
+		m_linesPerRow = lines;
+		m_rowSpacing = spacing;
 
 		CRect rc;
 		GetWindowRect(&rc);
-		WINDOWPOS wp;
+		WINDOWPOS wp = {};
 		wp.hwnd = m_hWnd;
 		wp.cx = rc.Width();
 		wp.cy = rc.Height();
@@ -420,7 +420,8 @@ void CQListCtrl::MeasureItem(LPMEASUREITEMSTRUCT lpMeasureItemStruct)
 	GetTextMetrics(hDC, &tm);
 	if (m_windowDpi != NULL)
 	{
-		lpMeasureItemStruct->itemHeight = ((tm.tmHeight + tm.tmExternalLeading) * m_linesPerRow) + m_windowDpi->Scale(ROW_BOTTOM_BORDER);
+		m_rowSpacingPixels = m_windowDpi->Scale(m_rowSpacing);
+		lpMeasureItemStruct->itemHeight = ((tm.tmHeight + tm.tmExternalLeading) * m_linesPerRow) + m_windowDpi->Scale(ROW_BOTTOM_BORDER) + m_rowSpacingPixels;
 		m_rowHeight = lpMeasureItemStruct->itemHeight;
 	}
 	SelectObject(hDC, hFontOld);
@@ -527,7 +528,9 @@ void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 		pDC->FillSolidRect(rcItem, crBkgnd);
 		nOldBKMode = pDC->SetBkMode(TRANSPARENT);
 
-		CRect rcText = rcItem;
+		CRect rcContent = rcItem;
+		rcContent.bottom -= m_rowSpacingPixels;
+		CRect rcText = rcContent;
 		rcText.left += m_windowDpi->Scale(ROW_LEFT_BORDER);
 		rcText.top += m_windowDpi->Scale(1);
 		rcText.bottom -= m_windowDpi->Scale(1);
@@ -547,8 +550,12 @@ void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 		//  the current nItem.
 		// -1 means that nItem is not in the FirstTen block.
 		int firstTenNum = GetFirstTenNum(nItem);
+		const bool showNumber = m_bShowTextForFirstTenHotKeys && firstTenNum >= 0;
+		const bool showNumberGutter = m_bShowTextForFirstTenHotKeys && (showNumber || m_rowSpacingPixels > 0);
+		const int pastedIndicatorOffset = m_showIfClipWasPasted ? 3 : 0;
+		const int gutterDividerX = rcItem.left + m_windowDpi->Scale(8 + pastedIndicatorOffset);
 
-		if (m_bShowTextForFirstTenHotKeys && firstTenNum >= 0)
+		if (showNumberGutter)
 		{
 			rcText.left += m_windowDpi->Scale(12);
 		}
@@ -624,7 +631,18 @@ void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 		//if(bListHasFocus && (rItem.state & LVIS_FOCUSED))
 		//	pDC->DrawFocusRect(rcItem);
 
-		if (m_bShowTextForFirstTenHotKeys && firstTenNum >= 0)
+		if (m_rowSpacingPixels > 0)
+		{
+			// Cover the gap after drawing the preview, including any overflowing rich text.
+			CRect gap = rcItem;
+			gap.top = rcContent.bottom;
+			if (showNumberGutter)
+				gap.left = gutterDividerX + 1;
+			if (!gap.IsRectEmpty())
+				pDC->FillSolidRect(gap, crBkgnd);
+		}
+
+		if (showNumber)
 		{
 			CString cs;
 			if (firstTenNum == 10)
@@ -632,35 +650,24 @@ void CQListCtrl::OnCustomdrawList(NMHDR* pNMHDR, LRESULT* pResult)
 			else
 				cs.Format(_T("%d"), firstTenNum);
 
-			CRect crClient;
-
-			GetWindowRect(crClient);
-			ScreenToClient(crClient);
-
-			CRect crHotKey = rcItem;
-
-			int extraFromClipWasPaste = 0;
-			if (m_showIfClipWasPasted)
-				extraFromClipWasPaste = 3;
-
+			CRect crHotKey = rcContent;
 			crHotKey.right = crHotKey.left + m_windowDpi->Scale(11);
-			crHotKey.left += m_windowDpi->Scale(1 + extraFromClipWasPaste);
-			crHotKey.top += m_windowDpi->Scale(1 + extraFromClipWasPaste);
+			crHotKey.left += m_windowDpi->Scale(1 + pastedIndicatorOffset);
+			crHotKey.top += m_windowDpi->Scale(1 + pastedIndicatorOffset);
 
 			HFONT hOldFont = (HFONT)pDC->SelectObject(m_SmallFont);
 			COLORREF localOldTextColor = pDC->SetTextColor(CGetSetOptions::m_Theme.ListSmallQuickPasteIndexColor());
 
-			CPen pen(PS_SOLID, 0, CGetSetOptions::m_Theme.ListSmallQuickPasteIndexColor());
-			CPen* pOldPen = pDC->SelectObject(&pen);
-
 			pDC->DrawText(cs, crHotKey, DT_BOTTOM);
-
-			pDC->MoveTo(CPoint(rcItem.left + m_windowDpi->Scale(8 + extraFromClipWasPaste), rcItem.top));
-			pDC->LineTo(CPoint(rcItem.left + m_windowDpi->Scale(8 + extraFromClipWasPaste), rcItem.bottom));
 
 			pDC->SelectObject(hOldFont);
 			pDC->SetTextColor(localOldTextColor);
-			pDC->SelectObject(pOldPen);
+		}
+
+		if (showNumberGutter)
+		{
+			CRect divider(gutterDividerX, rcItem.top, gutterDividerX + 1, rcItem.bottom);
+			pDC->FillSolidRect(divider, CGetSetOptions::m_Theme.ListSmallQuickPasteIndexColor());
 		}
 
 		// restore the previous values
